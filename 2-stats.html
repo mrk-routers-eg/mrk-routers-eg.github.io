@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>إحصائيات MRK</title>
+<style>body{font-family:system-ui,Tahoma,Arial;background:#04141f;color:#e8f6fb;margin:0;padding:20px}.r{background:#0a2433;border:1px solid #17475c;border-radius:14px;padding:14px;margin:10px 0;display:flex;justify-content:space-between;font-size:18px}b{color:#35d6ff;font-size:24px}</style></head>
+<body><h2>إحصائيات الموقع</h2>
+<div class="r"><span>زوار (جلسات)</span><b id="visits">...</b></div>
+<div class="r"><span>مشاهدات الصفحة</span><b id="views">...</b></div>
+<div class="r"><span>ضغطات "اطلب على واتساب"</span><b id="order-clicks">...</b></div>
+<div class="r"><span>ضغطات "كلمنا على واتساب"</span><b id="chat-clicks">...</b></div>
+<script>
+['visits','views','order-clicks','chat-clicks'].forEach(function(k){
+fetch('https://abacus.jasoncameron.dev/get/mrk-store-eg-2026/'+k).then(function(r){return r.json()}).then(function(j){document.getElementById(k).textContent=j.value}).catch(function(){document.getElementById(k).textContent='0'})})
+</script></body></html>
