@@ -296,7 +296,7 @@ if(p.noprice){
 var q=(typeof p.stock==="number")?'<p class="stock">المتاح: '+p.stock+' قطعة</p>':'';
 h+='<div class="card">'+ph+'<div class="body"><h3>'+p.name+'</h3>'+BADGES+q+'<div class="price"><small>قريبا</small></div>'
 +'<ul class="feats">'+p.feats.map(function(f){return "<li>"+f+"</li>"}).join("")+'</ul>'
-+'<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent("عايز أسأل عن السعر والتوفر: "+p.name)+'">اسأل عن السعر والتوفر</a>'
++'<p>السعر هيتوفر قريبا</p>'
 +'</div></div>';
 return;
 }
