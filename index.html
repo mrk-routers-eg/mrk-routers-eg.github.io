@@ -72,6 +72,7 @@ ul.feats li::before{content:"✓";color:var(--wa);font-weight:800;flex:none}
 .th{width:44px;height:44px;border-radius:8px;border:2px solid transparent;padding:0;overflow:hidden;background:#000;cursor:pointer}
 .th.on{border-color:var(--cyan)}
 .th img{width:100%;height:100%;object-fit:cover;aspect-ratio:auto}
+.badges{display:flex;gap:6px;margin:6px 0 4px}.badge{font-size:11.5px;font-weight:700;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
 .stock{margin:2px 0 6px;color:var(--dim);font-size:14px}
 .card .btn.wa{text-decoration:none}
 .card.soon{border-style:dashed;opacity:.85}
@@ -227,7 +228,7 @@ feats:["يشتغل على كل الشبكات","الراوتر بيدعم تشغ
 {id:"alcatel-mw70vk",cat:"متنقل",name:"Alcatel MW70VK",noprice:true,img:"22-alcatel-mw70vk.jpg",feats:["مفتوح لجميع الشركات","فورجي داتا"]},
 {id:"tplink-m7350",cat:"متنقل",name:"TP-Link M7350",noprice:true,feats:["مفتوح لجميع الشركات","فورجي"]},
 {id:"tplink-m7200",cat:"متنقل",name:"TP-Link M7200",noprice:true,feats:["مفتوح لجميع الشركات","فورجي"]},
-{id:"zte-mf90plus",cat:"متنقل",name:"ZTE MF90+",noprice:true,feats:["مفتوح لجميع الشركات","فورجي داتا"]},
+{id:"zte-mf90plus",cat:"متنقل",name:"ZTE MF90+",noprice:true,img:"23-zte-mf90plus.jpg",feats:["مفتوح لجميع الشركات"]},
 {id:"zte-mf910",cat:"متنقل",name:"ZTE MF910",noprice:true,feats:["مفتوح لجميع الشركات","فورجي"]},
 {id:"soon-hawaei",cat:"هوائي",name:"راوترات هوائية",soon:true,note:"الموديلات والأسعار هتتاح قريبا"},
 {id:"soon-ardi",cat:"أرضي",name:"راوترات أرضية",soon:true,note:"الموديلات والأسعار هتتاح قريبا"}
@@ -281,6 +282,7 @@ var b=$("tabs").querySelectorAll("[data-cat]");
 for(var i=0;i<b.length;i++)b[i].addEventListener("click",function(){activeCat=this.getAttribute("data-cat");renderTabs();renderProducts()});
 }
 
+var BADGES='<div class="badges"><span class="badge">Wi-Fi</span><span class="badge">SIM</span></div>';
 function renderProducts(){
 var h="";
 PRODUCTS.forEach(function(p){
@@ -293,14 +295,14 @@ return;
 var ph=p.img?'<div class="ph"><img src="'+p.img+'" alt="'+p.name+'" loading="lazy">'+(p.imgs&&p.imgs.length>1?'<div class="thumbs">'+p.imgs.map(function(u,i){return '<button type="button" class="th'+(i?'':' on')+'" data-src="'+u+'"><img src="'+u+'" alt=""></button>'}).join("")+'</div>':'')+'</div>':'<div class="ph nophoto"><span class="lbl">الصورة قريبا</span></div>';
 if(p.noprice){
 var q=(typeof p.stock==="number")?'<p class="stock">المتاح: '+p.stock+' قطعة</p>':'';
-h+='<div class="card">'+ph+'<div class="body"><h3>'+p.name+'</h3>'+q
+h+='<div class="card">'+ph+'<div class="body"><h3>'+p.name+'</h3>'+BADGES+q
 +'<ul class="feats">'+p.feats.map(function(f){return "<li>"+f+"</li>"}).join("")+'</ul>'
 +'<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent("عايز أسأل عن السعر والتوفر: "+p.name)+'">اسأل عن السعر والتوفر</a>'
 +'</div></div>';
 return;
 }
 h+='<div class="card">'+ph
-+'<div class="body"><h3>'+p.name+'</h3>'
++'<div class="body"><h3>'+p.name+'</h3>'+BADGES
 +'<div class="price">'+fmt(p.price)+' <small>جنيه</small></div>'
 +'<ul class="feats">'+p.feats.map(function(f){return "<li>"+f+"</li>"}).join("")+'</ul>'
 +'<button class="btn add" type="button" data-add="'+p.id+'">أضف للسلة</button>'
