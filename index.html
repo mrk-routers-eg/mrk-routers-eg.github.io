@@ -123,7 +123,20 @@ ul.feats li::before{content:"✓";color:var(--wa);font-weight:800;flex:none}
 .fields{margin:14px 0 4px}
 .fields h4{margin:0 0 8px;font-size:14.5px;color:var(--dim)}
 .fields input{width:100%;background:var(--field);border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin:0 0 8px;color:var(--txt);font-family:inherit;font-size:14.5px;outline:none}
-.fields input:focus{border-color:var(--cyan)}
+.fields input:focus,.pay input[type=tel]:focus{border-color:var(--cyan)}
+.pay{margin:14px 0 4px;background:var(--field);border:1px solid var(--line);border-radius:14px;padding:12px 13px}
+.pay h4{margin:0 0 6px;font-size:14.5px;color:var(--dim)}
+.pay p{margin:0 0 8px;font-size:13.5px;line-height:1.7;color:var(--feat)}
+.pay p b{color:var(--cyan)}
+.pay .wal{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border:1px solid var(--cyan);border-radius:12px;padding:9px 13px;margin:0 0 8px}
+.pay .wal b{font-size:19px;letter-spacing:1px;color:var(--txt);direction:ltr}
+.pay .wal button{background:var(--cyan);color:var(--cyan-ink);border:0;border-radius:9px;font-family:inherit;font-weight:800;font-size:13px;padding:7px 14px;cursor:pointer}
+.pay input[type=tel]{width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin:0 0 8px;color:var(--txt);font-family:inherit;font-size:14.5px;outline:none}
+.pay input[type=tel]::placeholder{color:var(--dim)}
+.pay .chk{display:flex;align-items:flex-start;gap:9px;font-size:13.5px;line-height:1.6;color:var(--txt);cursor:pointer}
+.pay .chk input{accent-color:var(--cyan);width:18px;height:18px;margin:2px 0 0;flex:none}
+.err{display:none;margin:0 0 8px;font-size:13.5px;font-weight:700;color:#ff7b7b;text-align:center}
+.err.show{display:block}
 .fields input::placeholder{color:var(--dim)}
 .tot{border-top:1px solid var(--line);margin-top:10px;padding:12px 0 4px;font-size:14.5px}
 .tot .row{display:flex;justify-content:space-between;margin:4px 0;color:var(--feat)}
@@ -201,8 +214,9 @@ ul.feats li::before{content:"✓";color:var(--wa);font-weight:800;flex:none}
 </div>
 <div class="sh-body" id="sheetBody"></div>
 <div class="sh-foot">
+<p class="err" id="err"></p>
 <button class="btn wa" id="checkout" type="button">إتمام الطلب على واتساب</button>
-<p class="note">هيتفتح واتساب برسالة فيها طلبك — ابعتها وهنرد عليك</p>
+<p class="note">هيتفتح واتساب برسالة فيها طلبك — ابعتها وابعت معاها سكرين تحويل مصاريف الشحن</p>
 </div>
 </div>
 
@@ -242,6 +256,7 @@ var SHIPPING=[
 {id:"door",label:"بالبريد لحد الباب",price:125}
 ];
 var WA_NUMBER="201141755917";
+var WALLET="01015397247";
 var CATS=["الكل","متنقل","هوائي","أرضي"];
 /* ================================================================ */
 
@@ -362,8 +377,14 @@ h+='<label class="'+(s.id===shipId?"sel":"")+'"><span class="r"><input type="rad
 });
 h+='</div><div class="fields"><h4>بياناتك للتوصيل</h4>'
 +'<input id="fName" type="text" placeholder="الاسم" value="'+esc(fNameVal())+'">'
-+'<input id="fAddr" type="text" placeholder="المحافظة والعنوان" value="'+esc(fAddrVal())+'"></div>';
++'<input id="fAddr" type="text" placeholder="المحافظة والعنوان" value="'+esc(fAddrVal())+'">'
++'<input id="fPhone" type="tel" inputmode="numeric" placeholder="رقم موبايلك" value="'+esc(fPhoneVal())+'"></div>';
 var st=subtotal(),sh=ship();
+h+='<div class="pay"><h4>مصاريف الشحن مقدم</h4>'
++'<p>حوّل <b>'+sh.price+' جنيه</b> مصاريف الشحن ('+sh.label+') على المحفظة دي، وبعدها ابعت سكرين التحويل على واتساب مع الطلب:</p>'
++'<div class="wal"><b id="walNum">'+WALLET+'</b><button type="button" id="copyWal">نسخ الرقم</button></div>'
++'<input id="fSender" type="tel" inputmode="numeric" placeholder="الرقم اللي حولت منه" value="'+esc(fSenderVal())+'">'
++'<label class="chk"><input type="checkbox" id="fPaid"'+(window._fc?" checked":"")+'> حولت مصاريف الشحن وهبعت سكرين التحويل على واتساب</label></div>';
 h+='<div class="tot">'
 +'<div class="row"><span>المنتجات</span><span>'+fmt(st)+' جنيه</span></div>'
 +'<div class="row"><span>الشحن</span><span>'+fmt(sh.price)+' جنيه</span></div>'
@@ -374,11 +395,17 @@ bind(body,"data-dec",function(id){setQty(id,cart[id]-1)});
 bind(body,"data-rm",function(id){setQty(id,0)});
 var radios=body.querySelectorAll('input[name="ship"]');
 for(var i=0;i<radios.length;i++)radios[i].addEventListener("change",function(){shipId=this.value;keepFields();renderSheet()});
+$("copyWal").addEventListener("click",function(){var b=this;function ok(){b.textContent="اتنسخ ✓";setTimeout(function(){b.textContent="نسخ الرقم"},1500)}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(WALLET).then(ok,function(){})}else{var t=document.createElement("input");t.value=WALLET;document.body.appendChild(t);t.select();try{document.execCommand("copy");ok()}catch(e){}document.body.removeChild(t)}});
 }
 function esc(s){return (s||"").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;")}
 function fNameVal(){var e=$("fName");return e?e.value:(window._fn||"")}
 function fAddrVal(){var e=$("fAddr");return e?e.value:(window._fa||"")}
-function keepFields(){window._fn=fNameVal();window._fa=fAddrVal()}
+function fPhoneVal(){var e=$("fPhone");return e?e.value:(window._fp||"")}
+function fSenderVal(){var e=$("fSender");return e?e.value:(window._fs||"")}
+function keepFields(){window._fn=fNameVal();window._fa=fAddrVal();window._fp=fPhoneVal();window._fs=fSenderVal();var c=$("fPaid");if(c)window._fc=c.checked}
+function dig(s){return (s||"").replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d)}).replace(/[^0-9]/g,"")}
+function showErr(t){var e=$("err");e.textContent=t;e.classList.add("show")}
 function bind(root,attr,fn){
 var els=root.querySelectorAll("["+attr+"]");
 for(var i=0;i<els.length;i++)(function(el){el.addEventListener("click",function(){fn(el.getAttribute(attr))})})(els[i]);
@@ -389,13 +416,22 @@ function closeSheet(){keepFields();$("backdrop").classList.remove("open");$("she
 
 function checkout(){
 keepFields();
+$("err").classList.remove("show");
+var ph=dig(fPhoneVal()),sn=dig(fSenderVal()),okp=/^01[0125][0-9]{8}$/;
+if(!fNameVal().trim()||!fAddrVal().trim()){showErr("اكتب الاسم والعنوان الأول");return}
+if(!okp.test(ph)){showErr("اكتب رقم موبايلك صح (11 رقم)");return}
+if(!okp.test(sn)){showErr("اكتب الرقم اللي حولت منه (11 رقم)");return}
+if(!window._fc){showErr("حوّل مصاريف الشحن الأول وأكد إنك حولت");return}
 var lines=["أهلاً، عايز أطلب من MRK:"];
 for(var k in cart){var p=prod(k);if(p&&!p.soon)lines.push("• "+p.name+" ×"+cart[k]+" = "+fmt(p.price*cart[k])+" جنيه")}
 var sh=ship();
-lines.push("الشحن: "+sh.label+" = "+sh.price+" جنيه");
+lines.push("الشحن: "+sh.label+" = "+sh.price+" جنيه (مدفوع مقدم على محفظة "+WALLET+")");
+lines.push("الرقم اللي حولت منه: "+sn);
 lines.push("الإجمالي: "+fmt(subtotal()+sh.price)+" جنيه");
-if(fNameVal())lines.push("الاسم: "+fNameVal());
-if(fAddrVal())lines.push("العنوان: "+fAddrVal());
+lines.push("الاسم: "+fNameVal().trim());
+lines.push("الموبايل: "+ph);
+lines.push("العنوان: "+fAddrVal().trim());
+lines.push("هبعت سكرين التحويل هنا في الشات.");
 window.location.href="https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(lines.join("\n"));
 }
 
