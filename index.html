@@ -46,6 +46,7 @@ body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-s
 .themebtn:active{transform:scale(.9)}
 .themebtn svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:14px 0 4px}
+.condnote{text-align:center;font-size:14px;font-weight:700;margin:10px 4px 2px;line-height:1.7;color:var(--text,inherit)}
 .chip{font-size:12.5px;font-weight:700;color:var(--cyan);background:rgba(53,214,255,.08);border:1px solid rgba(53,214,255,.35);border-radius:999px;padding:5px 12px}
 [data-theme="light"] .chip{background:rgba(10,143,192,.08);border-color:rgba(10,143,192,.35)}
 .sec{display:flex;align-items:baseline;justify-content:space-between;margin:26px 0 12px}
@@ -174,6 +175,7 @@ ul.feats li::before{content:"✓";color:var(--wa);font-weight:800;flex:none}
 <span class="chip">أجهزة مفتوحة الشبكات</span>
 <span class="chip">الطلب على واتساب</span>
 </div>
+<p class="condnote">أجهزة استيراد مستعملة بحالة جيدة، وبسعر أقل بكتير من الجديد</p>
 
 <div class="sec">
 <h2>المنتجات</h2>
@@ -199,8 +201,6 @@ ul.feats li::before{content:"✓";color:var(--wa);font-weight:800;flex:none}
 <li>بالبريد لحد الباب: 125 جنيه</li>
 <li>الشحن بيتدفع مقدما</li>
 <li>الشحن في خلال يومين لأربع أيام عمل، ماعدا الجمعة والسبت إجازة</li>
-<li>مواعيد الشحن من الأحد للخميس، من الساعة 10 صباحا حتى 2 ظهرا (الجمعة والسبت إجازة)</li>
-<li>الحجز متاح يوميا على مدار 24 ساعة</li>
 <li>للجادين في الشراء فقط</li>
 </ul>
 </div>
@@ -283,7 +283,7 @@ specs:["فور جي LTE Cat4: تحميل لحد 150 ميجا ورفع 50 ميج�
 {id:"netgear-810s",cat:"متنقل",name:"Netgear AirCard 810S",price:1500,img:"29-netgear-810s.jpg?v=4",specs:["فور جي LTE Cat11: تحميل لحد 600 ميجا", "واي فاي مزدوج 2.4 و5 جيجاهرتز 802.11ac", "لحد 15 جهاز", "بطارية 2930 مللي أمبير (11 ساعة تشغيل)", "شاشة لمس 2.4 بوصة بعداد استهلاك", "مخرجين أنتينا خارجية TS-9", "بيشحن موبايلك منه (Jump Boost)"],fit:"اللي عايز أعلى سرعة وأحسن إشارة",feats:["مفتوح لجميع الشركات","فورجي"]},
 {id:"zte-mf90plus",cat:"متنقل",name:"ZTE MF90+",price:900,img:"23-zte-mf90plus.jpg?v=4",specs:["فور جي LTE Cat3: تحميل 100 ميجا ورفع 50", "لحد 10 أجهزة واي فاي", "بطارية 2300 مللي أمبير (4 إلى 6 ساعات)", "شريحة عادية + مكان microSD", "لمبات LED"],fit:"فور جي اقتصادي ببطارية كبيرة",feats:["مفتوح لجميع الشركات"]},
 {id:"zte-mf910",cat:"متنقل",name:"ZTE MF910",price:900,img:"32-zte-mf910.jpg?v=1",specs:["فور جي LTE Cat4: 150 ميجا تحميل / 50 رفع", "واي فاي مزدوج 2.4 و5 جيجاهرتز", "بطارية 2300 مللي أمبير", "مخرجين أنتينا خارجية TS-9", "شريحة عادية"],fit:"فور جي سريع بأنتينات خارجية وبطارية كبيرة",feats:["مفتوح لجميع الشركات","فورجي"]},
-{id:"zte-mf79u",cat:"متنقل",title:"ZTE MF79U (دونجل اتصالات)",name:"ZTE MF79U اتصالات - بدون شاحن",price:400,img:"36-zte-mf79u.jpg?v=1",alt:{id:"zte-mf79u-ch",label:"مع الشاحن",price:500},specs:["فور جي LTE Cat4: تحميل لحد 150 ميجا ورفع 50 ميجا","واي فاي 2.4 جيجاهرتز 802.11b/g/n","لحد 10 أجهزة واي فاي","من غير بطارية: بيشتغل من أي منفذ USB (لابتوب، شاحن موبايل، باور بانك، أو العربية)","منفذ USB-A + مكان كارت microSD + مخرجين أنتينا خارجية TS-9","شريحة مايكرو SIM","لمبتين LED (فور جي وواي فاي)"],fit:"اللي عايز نت في العربية أو على اللابتوب، أو راوتر صغير يوصله في أي شاحن، والأنتينا الخارجية للأماكن ضعيفة الشبكة",feats:["دونجل USB بيطلع واي فاي"]},
+{id:"zte-mf79u",cat:"متنقل",title:"ZTE MF79U (دونجل اتصالات)",name:"ZTE MF79U اتصالات - بدون شاحن",price:400,img:"36-zte-mf79u.jpg?v=1",imgs:["36-zte-mf79u.jpg?v=1","37-zte-mf79u-adapter.jpg?v=2"],alt:{id:"zte-mf79u-ch",label:"مع الشاحن",price:500},specs:["فور جي LTE Cat4: تحميل لحد 150 ميجا ورفع 50 ميجا","واي فاي 2.4 جيجاهرتز 802.11b/g/n","لحد 10 أجهزة واي فاي","من غير بطارية: بيشتغل من أي منفذ USB (لابتوب، شاحن موبايل، باور بانك، أو العربية)","منفذ USB-A + مكان كارت microSD + مخرجين أنتينا خارجية TS-9","شريحة مايكرو SIM","لمبتين LED (فور جي وواي فاي)"],fit:"اللي عايز نت في العربية أو على اللابتوب، أو راوتر صغير يوصله في أي شاحن، والأنتينا الخارجية للأماكن ضعيفة الشبكة",feats:["دونجل USB بيطلع واي فاي"]},
 {id:"zte-mf79u-ch",cat:"متنقل",hide:true,name:"ZTE MF79U اتصالات - مع الشاحن",price:500,img:"36-zte-mf79u.jpg?v=1",feats:[]},
 {id:"soon-hawaei",cat:"هوائي",name:"راوترات هوائية",soon:true,note:"الموديلات والأسعار هتتاح قريبا"},
 {id:"soon-ardi",cat:"أرضي",name:"راوترات أرضية",soon:true,note:"الموديلات والأسعار هتتاح قريبا"}
@@ -397,7 +397,7 @@ function renderSheet(){
 var body=$("sheetBody"),n=count();
 if(n)window._done=null;
 var ft=document.querySelector(".sh-foot .note");if(ft)ft.style.display=window._done?"none":"";
-if(!n&&window._done){body.innerHTML='<div class="okbox"><div class="okic">✓</div><h3>طلبك اتسجل</h3><p>رقم طلبك: <b>'+esc(window._done)+'</b></p><p>هنتواصل معاك على واتساب بعد ما نتأكد من التحويل، ونبلغك أول ما الطلب يتشحن.</p><p>الشحن في خلال يومين لأربع أيام عمل، ماعدا الجمعة والسبت إجازة. مواعيد الشحن من الأحد للخميس، من الساعة 10 صباحا حتى 2 ظهرا.</p><p>احفظ رقم الطلب، وتقدر تتابع حالته في أي وقت من أيقونة البحث اللي فوق.</p><button type="button" class="btn" id="okClose">تمام</button></div>';$("checkout").style.display="none";$("okClose").addEventListener("click",closeSheet);return}
+if(!n&&window._done){body.innerHTML='<div class="okbox"><div class="okic">✓</div><h3>طلبك اتسجل</h3><p>رقم طلبك: <b>'+esc(window._done)+'</b></p><p>هنتواصل معاك على واتساب بعد ما نتأكد من التحويل، ونبلغك أول ما الطلب يتشحن.</p><p>الشحن في خلال يومين لأربع أيام عمل، ماعدا الجمعة والسبت إجازة.</p><p>احفظ رقم الطلب، وتقدر تتابع حالته في أي وقت من أيقونة البحث اللي فوق.</p><button type="button" class="btn" id="okClose">تمام</button></div>';$("checkout").style.display="none";$("okClose").addEventListener("click",closeSheet);return}
 if(!n){
 body.innerHTML='<p class="empty">السلة فاضية — اختار جهاز وأضفه الأول</p>';
 $("checkout").style.display="none";
