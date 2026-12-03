@@ -38,6 +38,11 @@ body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-s
 .hero img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover;object-position:top center}
 .hero .fade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,var(--bg) 98%)}
 .themebtn{position:fixed;top:12px;left:12px;z-index:45;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--barbg);backdrop-filter:blur(8px);color:var(--cyan);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;transition:transform .15s}
+.trackbtn{position:fixed;top:12px;right:12px;z-index:45;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--barbg);backdrop-filter:blur(8px);color:var(--cyan);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;transition:transform .15s}
+.tr-res{margin-top:16px;min-height:24px;font-size:15px;line-height:2;text-align:center}
+.tr-res .st{font-size:20px;font-weight:800;color:var(--cyan)}
+.tr-res a{color:var(--cyan);font-weight:700}
+.tr-res .err2{color:#ff7b7b;font-weight:700}
 .themebtn:active{transform:scale(.9)}
 .themebtn svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:14px 0 4px}
@@ -152,6 +157,7 @@ ul.feats li::before{content:"✓";color:var(--wa);font-weight:800;flex:none}
 </head>
 <body>
 <button class="themebtn" id="themeBtn" type="button" aria-label="تغيير المظهر"></button>
+<button class="trackbtn" id="trackBtn" type="button" aria-label="تتبع طلبك"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><line x1="16" y1="16" x2="21" y2="21"/></svg></button>
 <div class="wrap">
 
 <header class="hero">
@@ -219,6 +225,25 @@ ul.feats li::before{content:"✓";color:var(--wa);font-weight:800;flex:none}
 <p class="err" id="err"></p>
 <button class="btn wa" id="checkout" type="button">تأكيد الطلب</button>
 <p class="note">الطلب بيتسجل هنا على الموقع، وهنتواصل معاك على واتساب بعد ما نتأكد من التحويل</p>
+</div>
+</div>
+
+<div class="backdrop" id="trBackdrop"></div>
+<div class="sheet" id="trSheet" role="dialog" aria-label="تتبع طلبك">
+<div class="grab"></div>
+<div class="sh-head">
+<h2>تتبع طلبك</h2>
+<button class="x" id="trClose" type="button" aria-label="إغلاق">✕</button>
+</div>
+<div class="sh-body">
+<div class="fields">
+<input id="trId" type="text" placeholder="رقم الطلب (مثال: MRK-1001)" autocomplete="off" style="direction:ltr;text-align:right">
+<input id="trPhone" type="tel" inputmode="numeric" placeholder="رقم الموبايل اللي اتطلب بيه" autocomplete="off">
+</div>
+<div class="tr-res" id="trRes"></div>
+</div>
+<div class="sh-foot">
+<button class="btn wa" id="trGo" type="button">بحث</button>
 </div>
 </div>
 
@@ -361,7 +386,7 @@ function renderSheet(){
 var body=$("sheetBody"),n=count();
 if(n)window._done=null;
 var ft=document.querySelector(".sh-foot .note");if(ft)ft.style.display=window._done?"none":"";
-if(!n&&window._done){body.innerHTML='<div class="okbox"><div class="okic">✓</div><h3>طلبك اتسجل</h3><p>رقم طلبك: <b>'+esc(window._done)+'</b></p><p>هنتواصل معاك على واتساب بعد ما نتأكد من التحويل، ونبلغك أول ما الطلب يتشحن.</p><button type="button" class="btn" id="okClose">تمام</button></div>';$("checkout").style.display="none";$("okClose").addEventListener("click",closeSheet);return}
+if(!n&&window._done){body.innerHTML='<div class="okbox"><div class="okic">✓</div><h3>طلبك اتسجل</h3><p>رقم طلبك: <b>'+esc(window._done)+'</b></p><p>هنتواصل معاك على واتساب بعد ما نتأكد من التحويل، ونبلغك أول ما الطلب يتشحن.</p><p>احفظ رقم الطلب، وتقدر تتابع حالته في أي وقت من أيقونة البحث اللي فوق.</p><button type="button" class="btn" id="okClose">تمام</button></div>';$("checkout").style.display="none";$("okClose").addEventListener("click",closeSheet);return}
 if(!n){
 body.innerHTML='<p class="empty">السلة فاضية — اختار جهاز وأضفه الأول</p>';
 $("checkout").style.display="none";
@@ -473,6 +498,34 @@ $("barBtn").addEventListener("click",openSheet);
 $("closeSheet").addEventListener("click",closeSheet);
 $("backdrop").addEventListener("click",closeSheet);
 $("checkout").addEventListener("click",checkout);
+
+function trOpen(){$("trBackdrop").classList.add("open");$("trSheet").classList.add("open");document.body.style.overflow="hidden"}
+function trClose(){$("trBackdrop").classList.remove("open");$("trSheet").classList.remove("open");document.body.style.overflow=""}
+var trTries=0,trLockUntil=0;
+function trSearch(){
+var now=Date.now();
+if(now<trLockUntil){$("trRes").innerHTML='<span class="err2">محاولات كتير، جرب تاني بعد شوية.</span>';return}
+var id=($("trId").value||"").trim().toUpperCase().replace(/\s+/g,"");
+var ph=dig($("trPhone").value||"");
+if(!/^MRK-\d{1,6}$/.test(id)){$("trRes").innerHTML='<span class="err2">اكتب رقم الطلب صح (مثال: MRK-1001)</span>';return}
+if(!/^01[0125][0-9]{8}$/.test(ph)){$("trRes").innerHTML='<span class="err2">اكتب رقم الموبايل صح (11 رقم)</span>';return}
+$("trRes").innerHTML='بنبحث...';
+var btn=$("trGo");btn.disabled=true;
+fetch(ORDER_API+"?action=status&id="+encodeURIComponent(id)+"&phone="+encodeURIComponent(ph))
+.then(function(r){return r.json()})
+.then(function(j){btn.disabled=false;
+if(j&&j.ok&&j.found){
+var h='حالة طلبك:<br><span class="st">'+esc(j.status)+'</span>';
+if(j.post){h+='<br>شحنتك مع البريد المصري، تقدر تتابعها من <a href="https://egyptpost.gov.eg/ar-eg/home/eservices/track-and-trace/" target="_blank" rel="noopener">موقع البريد - تتبع الشحنات</a> بكود التتبع اللي وصلك مننا.'}
+$("trRes").innerHTML=h}
+else if(j&&j.error==="rate"){trLockUntil=Date.now()+600000;$("trRes").innerHTML='<span class="err2">محاولات كتير، جرب تاني بعد شوية.</span>'}
+else{trTries++;if(trTries>=6){trLockUntil=Date.now()+600000}$("trRes").innerHTML='<span class="err2">مش لاقين طلب بالبيانات دي.<br>اتأكد من رقم الطلب ورقم الموبايل، أو كلمنا على واتساب.</span>'}})
+.catch(function(){btn.disabled=false;$("trRes").innerHTML='<span class="err2">حصلت مشكلة في الاتصال، جرب تاني.</span>'});
+}
+$("trackBtn").addEventListener("click",trOpen);
+$("trClose").addEventListener("click",trClose);
+$("trBackdrop").addEventListener("click",trClose);
+$("trGo").addEventListener("click",trSearch);
 
 renderTabs();renderProducts();renderBar();renderSheet();
 
