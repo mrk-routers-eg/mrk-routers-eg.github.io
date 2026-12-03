@@ -371,6 +371,7 @@ return;
 h+='<div class="card">'+ph
 +'<div class="body"><h3>'+(p.title||p.name)+'</h3>'+BADGES
 +'<div class="price">'+(p.alt?'<small>من </small>':'')+fmt(p.price)+' <small>جنيه</small></div>'
++((typeof p.stock==="number")?'<p class="stock">المتاح: '+p.stock+' قطعة</p>':(p.soldout?'<p class="stock">نفذت</p>':''))
 +'<ul class="feats">'+p.feats.map(function(f){return "<li>"+f+"</li>"}).join("")+'</ul>'+SP(p)
 +(p.alt?'<button class="btn add" type="button" data-add="'+p.id+'">أضف بدون شاحن ('+fmt(p.price)+')</button><button class="btn add alt" type="button" data-add="'+p.alt.id+'">أضف '+p.alt.label+' ('+fmt(p.alt.price)+')</button>':'<button class="btn add" type="button" data-add="'+p.id+'">أضف للسلة</button>')
 +'</div></div>';
