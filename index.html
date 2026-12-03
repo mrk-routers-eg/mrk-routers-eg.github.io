@@ -54,6 +54,7 @@ body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-s
 .sec{display:flex;align-items:baseline;justify-content:space-between;margin:26px 0 12px}
 .sec h2{font-size:19px;margin:0}
 .sec .hint{font-size:12px;color:var(--dim)}
+.psearch{position:relative;margin:14px 0 8px}.psearch input{width:100%;box-sizing:border-box;background:var(--field);border:1px solid var(--cyan);border-radius:14px;padding:13px 40px 13px 14px;color:var(--txt);font-family:inherit;font-size:15px;outline:none}.psearch button{position:absolute;top:50%;right:10px;transform:translateY(-50%);background:none;border:0;color:var(--dim);font-size:16px;cursor:pointer;padding:6px}
 .tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;margin:0 0 8px;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
 .tab{flex:none;background:var(--card);border:1px solid var(--line);color:var(--dim);font-family:inherit;font-size:14px;font-weight:700;border-radius:999px;padding:8px 16px;cursor:pointer;transition:all .15s}
@@ -193,6 +194,7 @@ ul.feats li::before{content:"✓";color:var(--wa);font-weight:800;flex:none}
 <span class="hint">اختار وأضف للسلة</span>
 </div>
 
+<div class="psearch"><input id="pq" type="search" placeholder="ابحث باسم الموديل (مثال: DWR-932C)" autocomplete="off" style="direction:ltr;text-align:right"><button type="button" id="pqx" aria-label="مسح" style="display:none">✕</button></div>
 <div class="tabs" id="tabs"></div>
 <div id="products"></div>
 
@@ -343,10 +345,13 @@ for(var i=0;i<b.length;i++)b[i].addEventListener("click",function(){activeCat=th
 
 function SP(p){return p.specs?'<details class="specs"><summary>المواصفات ومناسب لـ إيه</summary><ul>'+p.specs.map(function(f){return "<li>"+f+"</li>"}).join("")+'</ul><p class="fit"><b>مناسب لـ:</b> '+p.fit+'</p></details>':""}
 var BADGES='<div class="badges"><span class="badge">Wi-Fi</span><span class="badge">SIM</span></div>';
+var searchQ="";
+function nrm(t){return (t||"").toLowerCase().replace(/[\u0660-\u0669]/g,function(d){return "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669".indexOf(d)}).replace(/[^a-z0-9\u0621-\u064a]/g,"")}
+function pmatch(p,q){if(!q)return true;var a=nrm(p.name),b=nrm(p.title||""),i=nrm(p.id);return a.indexOf(q)>-1||b.indexOf(q)>-1||i.indexOf(q)>-1||(a.length>5&&q.indexOf(a)>-1)||(b.length>5&&q.indexOf(b)>-1)}
 function renderProducts(){
-var h="";
+var h="";var sq=nrm(searchQ);
 PRODUCTS.forEach(function(p){
-if(activeCat!=="الكل"&&p.cat!==activeCat)return;if(p.hide)return;
+if(sq){if(p.hide||p.soon||!pmatch(p,sq))return}else{if(activeCat!=="الكل"&&p.cat!==activeCat)return;if(p.hide)return}
 if(p.soon){
 h+='<div class="card soon"><div class="soonph"><span class="lbl">قريبا</span></div>'
 +'<div class="body"><h3>'+p.name+'</h3><p>'+(p.note||"قريبا")+'</p></div></div>';
@@ -368,7 +373,7 @@ h+='<div class="card">'+ph
 +(p.alt?'<button class="btn add" type="button" data-add="'+p.id+'">أضف بدون شاحن ('+fmt(p.price)+')</button><button class="btn add alt" type="button" data-add="'+p.alt.id+'">أضف '+p.alt.label+' ('+fmt(p.alt.price)+')</button>':'<button class="btn add" type="button" data-add="'+p.id+'">أضف للسلة</button>')
 +'</div></div>';
 });
-if(!h)h='<p class="empty">مفيش منتجات في القسم ده لسه</p>';
+if(!h)h=sq?'<p class="empty">مفيش موديل بالاسم ده. جرب جزء من الاسم (مثال: 932C) أو كلمنا على واتساب.</p>':'<p class="empty">مفيش منتجات في القسم ده لسه</p>';
 $("products").innerHTML=h;
 var ths=document.querySelectorAll(".th");
 for(var j=0;j<ths.length;j++)ths[j].addEventListener("click",function(){var ph=this.closest(".ph");ph.querySelector("img").src=this.getAttribute("data-src");var sib=ph.querySelectorAll(".th");for(var q=0;q<sib.length;q++)sib[q].classList.remove("on");this.classList.add("on")});
@@ -507,6 +512,7 @@ else fallback()})
 });
 }
 
+(function(){var pq=$("pq"),x=$("pqx");pq.addEventListener("input",function(){searchQ=pq.value;x.style.display=searchQ?"block":"none";$("tabs").style.display=searchQ?"none":"";renderProducts()});x.addEventListener("click",function(){pq.value="";pq.dispatchEvent(new Event("input"));pq.focus()})})();
 $("barBtn").addEventListener("click",openSheet);
 $("closeSheet").addEventListener("click",closeSheet);
 $("backdrop").addEventListener("click",closeSheet);
