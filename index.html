@@ -62,6 +62,7 @@ body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-s
 .specs summary{cursor:pointer;padding:10px 0;font-weight:700;font-size:14px}
 .specs ul{margin:0 0 8px;padding:0 18px 0 0;font-size:14px;line-height:1.8;color:var(--dim)}
 .specs .fit{margin:0 0 12px;font-size:14px}
+.card .btn.alt{margin-top:8px}
 .body{padding:16px}
 .body h3{margin:0 0 2px;font-size:20px}
 .price{font-size:30px;font-weight:800;color:var(--cyan);margin:2px 0 8px}
@@ -197,6 +198,9 @@ ul.feats li::before{content:"✓";color:var(--wa);font-weight:800;flex:none}
 <li>بالبريد لمكتب البريد: 75 جنيه</li>
 <li>بالبريد لحد الباب: 125 جنيه</li>
 <li>الشحن بيتدفع مقدما</li>
+<li>الشحن في خلال يومين لأربع أيام عمل، ماعدا الجمعة والسبت إجازة</li>
+<li>مواعيد الشحن من الأحد للخميس، من الساعة 10 صباحا حتى 2 ظهرا (الجمعة والسبت إجازة)</li>
+<li>الحجز متاح يوميا على مدار 24 ساعة</li>
 <li>للجادين في الشراء فقط</li>
 </ul>
 </div>
@@ -279,6 +283,8 @@ specs:["فور جي LTE Cat4: تحميل لحد 150 ميجا ورفع 50 ميج�
 {id:"netgear-810s",cat:"متنقل",name:"Netgear AirCard 810S",price:1500,img:"29-netgear-810s.jpg?v=4",specs:["فور جي LTE Cat11: تحميل لحد 600 ميجا", "واي فاي مزدوج 2.4 و5 جيجاهرتز 802.11ac", "لحد 15 جهاز", "بطارية 2930 مللي أمبير (11 ساعة تشغيل)", "شاشة لمس 2.4 بوصة بعداد استهلاك", "مخرجين أنتينا خارجية TS-9", "بيشحن موبايلك منه (Jump Boost)"],fit:"اللي عايز أعلى سرعة وأحسن إشارة",feats:["مفتوح لجميع الشركات","فورجي"]},
 {id:"zte-mf90plus",cat:"متنقل",name:"ZTE MF90+",price:900,img:"23-zte-mf90plus.jpg?v=4",specs:["فور جي LTE Cat3: تحميل 100 ميجا ورفع 50", "لحد 10 أجهزة واي فاي", "بطارية 2300 مللي أمبير (4 إلى 6 ساعات)", "شريحة عادية + مكان microSD", "لمبات LED"],fit:"فور جي اقتصادي ببطارية كبيرة",feats:["مفتوح لجميع الشركات"]},
 {id:"zte-mf910",cat:"متنقل",name:"ZTE MF910",price:900,img:"32-zte-mf910.jpg?v=1",specs:["فور جي LTE Cat4: 150 ميجا تحميل / 50 رفع", "واي فاي مزدوج 2.4 و5 جيجاهرتز", "بطارية 2300 مللي أمبير", "مخرجين أنتينا خارجية TS-9", "شريحة عادية"],fit:"فور جي سريع بأنتينات خارجية وبطارية كبيرة",feats:["مفتوح لجميع الشركات","فورجي"]},
+{id:"zte-mf79u",cat:"متنقل",title:"ZTE MF79U (دونجل اتصالات)",name:"ZTE MF79U اتصالات - بدون شاحن",price:400,img:"36-zte-mf79u.jpg?v=1",alt:{id:"zte-mf79u-ch",label:"مع الشاحن",price:500},specs:["فور جي LTE Cat4: تحميل لحد 150 ميجا ورفع 50 ميجا","واي فاي 2.4 جيجاهرتز 802.11b/g/n","لحد 10 أجهزة واي فاي","من غير بطارية: بيشتغل من أي منفذ USB (لابتوب، شاحن موبايل، باور بانك، أو العربية)","منفذ USB-A + مكان كارت microSD + مخرجين أنتينا خارجية TS-9","شريحة مايكرو SIM","لمبتين LED (فور جي وواي فاي)"],fit:"اللي عايز نت في العربية أو على اللابتوب، أو راوتر صغير يوصله في أي شاحن، والأنتينا الخارجية للأماكن ضعيفة الشبكة",feats:["دونجل USB بيطلع واي فاي"]},
+{id:"zte-mf79u-ch",cat:"متنقل",hide:true,name:"ZTE MF79U اتصالات - مع الشاحن",price:500,img:"36-zte-mf79u.jpg?v=1",feats:[]},
 {id:"soon-hawaei",cat:"هوائي",name:"راوترات هوائية",soon:true,note:"الموديلات والأسعار هتتاح قريبا"},
 {id:"soon-ardi",cat:"أرضي",name:"راوترات أرضية",soon:true,note:"الموديلات والأسعار هتتاح قريبا"}
 ];
@@ -338,7 +344,7 @@ var BADGES='<div class="badges"><span class="badge">Wi-Fi</span><span class="bad
 function renderProducts(){
 var h="";
 PRODUCTS.forEach(function(p){
-if(activeCat!=="الكل"&&p.cat!==activeCat)return;
+if(activeCat!=="الكل"&&p.cat!==activeCat)return;if(p.hide)return;
 if(p.soon){
 h+='<div class="card soon"><div class="soonph"><span class="lbl">قريبا</span></div>'
 +'<div class="body"><h3>'+p.name+'</h3><p>'+(p.note||"قريبا")+'</p></div></div>';
@@ -354,10 +360,10 @@ h+='<div class="card">'+ph+'<div class="body"><h3>'+p.name+'</h3>'+BADGES+q+'<di
 return;
 }
 h+='<div class="card">'+ph
-+'<div class="body"><h3>'+p.name+'</h3>'+BADGES
-+'<div class="price">'+fmt(p.price)+' <small>جنيه</small></div>'
++'<div class="body"><h3>'+(p.title||p.name)+'</h3>'+BADGES
++'<div class="price">'+(p.alt?'<small>من </small>':'')+fmt(p.price)+' <small>جنيه</small></div>'
 +'<ul class="feats">'+p.feats.map(function(f){return "<li>"+f+"</li>"}).join("")+'</ul>'+SP(p)
-+'<button class="btn add" type="button" data-add="'+p.id+'">أضف للسلة</button>'
++(p.alt?'<button class="btn add" type="button" data-add="'+p.id+'">أضف بدون شاحن ('+fmt(p.price)+')</button><button class="btn add alt" type="button" data-add="'+p.alt.id+'">أضف '+p.alt.label+' ('+fmt(p.alt.price)+')</button>':'<button class="btn add" type="button" data-add="'+p.id+'">أضف للسلة</button>')
 +'</div></div>';
 });
 if(!h)h='<p class="empty">مفيش منتجات في القسم ده لسه</p>';
@@ -391,7 +397,7 @@ function renderSheet(){
 var body=$("sheetBody"),n=count();
 if(n)window._done=null;
 var ft=document.querySelector(".sh-foot .note");if(ft)ft.style.display=window._done?"none":"";
-if(!n&&window._done){body.innerHTML='<div class="okbox"><div class="okic">✓</div><h3>طلبك اتسجل</h3><p>رقم طلبك: <b>'+esc(window._done)+'</b></p><p>هنتواصل معاك على واتساب بعد ما نتأكد من التحويل، ونبلغك أول ما الطلب يتشحن.</p><p>احفظ رقم الطلب، وتقدر تتابع حالته في أي وقت من أيقونة البحث اللي فوق.</p><button type="button" class="btn" id="okClose">تمام</button></div>';$("checkout").style.display="none";$("okClose").addEventListener("click",closeSheet);return}
+if(!n&&window._done){body.innerHTML='<div class="okbox"><div class="okic">✓</div><h3>طلبك اتسجل</h3><p>رقم طلبك: <b>'+esc(window._done)+'</b></p><p>هنتواصل معاك على واتساب بعد ما نتأكد من التحويل، ونبلغك أول ما الطلب يتشحن.</p><p>الشحن في خلال يومين لأربع أيام عمل، ماعدا الجمعة والسبت إجازة. مواعيد الشحن من الأحد للخميس، من الساعة 10 صباحا حتى 2 ظهرا.</p><p>احفظ رقم الطلب، وتقدر تتابع حالته في أي وقت من أيقونة البحث اللي فوق.</p><button type="button" class="btn" id="okClose">تمام</button></div>';$("checkout").style.display="none";$("okClose").addEventListener("click",closeSheet);return}
 if(!n){
 body.innerHTML='<p class="empty">السلة فاضية — اختار جهاز وأضفه الأول</p>';
 $("checkout").style.display="none";
