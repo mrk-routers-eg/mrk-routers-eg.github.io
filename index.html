@@ -160,7 +160,7 @@ ul.feats li::before{content:"✓";color:var(--wa);font-weight:800;flex:none}
 .toast{position:fixed;top:14px;right:50%;transform:translate(50%,-70px);background:var(--wa);color:var(--wa-dark);font-weight:800;font-size:14px;border-radius:999px;padding:9px 20px;z-index:80;transition:transform .3s;box-shadow:0 8px 24px rgba(0,0,0,.4);white-space:nowrap}
 .toast.show{transform:translate(50%,0)}
 .shot{display:block;margin:8px 0;padding:11px;border:1px dashed var(--line,#4a6a7a);border-radius:10px;text-align:center;cursor:pointer;font-weight:700}.shot input{display:none}.shotname{font-size:12px;opacity:.8;margin-bottom:6px;word-break:break-all}
-.okbox{text-align:center;padding:28px 8px}.okic{width:64px;height:64px;border-radius:50%;background:#25d366;color:#04141f;font-size:38px;line-height:64px;margin:0 auto 14px;font-weight:900}.okbox h3{margin:0 0 10px;font-size:22px}.okbox p{margin:6px 0;line-height:1.7}.okbox .btn{margin-top:16px;width:100%}
+.okbox{text-align:center;padding:28px 8px}.okic{width:64px;height:64px;border-radius:50%;background:#25d366;color:#04141f;font-size:38px;line-height:64px;margin:0 auto 14px;font-weight:900}.ordno{font-size:30px;font-weight:900;letter-spacing:1px;direction:ltr;color:var(--cyan);background:var(--field);border:2px dashed var(--cyan);border-radius:14px;padding:12px;margin:6px 0 10px;user-select:all}.okbox h3{margin:0 0 10px;font-size:22px}.okbox p{margin:6px 0;line-height:1.7}.okbox .btn{margin-top:16px;width:100%}
 </style>
 </head>
 <body>
@@ -247,7 +247,7 @@ ul.feats li::before{content:"✓";color:var(--wa);font-weight:800;flex:none}
 </div>
 <div class="sh-body">
 <div class="fields">
-<input id="trId" type="text" placeholder="رقم الطلب (مثال: MRK-1001)" autocomplete="off" style="direction:ltr;text-align:right">
+<input id="trId" type="text" placeholder="رقم الطلب (مثال: MRK-1001 أو 1001)" autocomplete="off" style="direction:ltr;text-align:right">
 <input id="trPhone" type="tel" inputmode="numeric" placeholder="رقم الموبايل اللي اتطلب بيه" autocomplete="off">
 </div>
 <div class="tr-res" id="trRes"></div>
@@ -399,7 +399,7 @@ function renderSheet(){
 var body=$("sheetBody"),n=count();
 if(n)window._done=null;
 var ft=document.querySelector(".sh-foot .note");if(ft)ft.style.display=window._done?"none":"";
-if(!n&&window._done){body.innerHTML='<div class="okbox"><div class="okic">✓</div><h3>طلبك اتسجل</h3><p>رقم طلبك: <b>'+esc(window._done)+'</b></p><p>هنتواصل معاك على واتساب بعد ما نتأكد من التحويل، ونبلغك أول ما الطلب يتشحن.</p><p>الشحن في خلال يومين لأربع أيام عمل، ماعدا الجمعة والسبت إجازة.</p><p>احفظ رقم الطلب، وتقدر تتابع حالته في أي وقت من أيقونة البحث اللي فوق.</p><button type="button" class="btn" id="okClose">تمام</button></div>';$("checkout").style.display="none";$("okClose").addEventListener("click",closeSheet);return}
+if(!n&&window._done){body.innerHTML='<div class="okbox"><div class="okic">✓</div><h3>طلبك اتسجل</h3><p>رقم طلبك:</p><div class="ordno" id="ordNo">'+esc(window._done)+'</div><button type="button" class="btn ghost" id="ordCopy">نسخ رقم الطلب</button><p style="font-size:13px">ابعته لينا على واتساب أو اكتبه في «تتبع طلبك»</p><p>هنتواصل معاك على واتساب بعد ما نتأكد من التحويل، ونبلغك أول ما الطلب يتشحن.</p><p>الشحن في خلال يومين لأربع أيام عمل، ماعدا الجمعة والسبت إجازة.</p><p>احفظ رقم الطلب، وتقدر تتابع حالته في أي وقت من أيقونة البحث اللي فوق.</p><button type="button" class="btn" id="okClose">تمام</button></div>';$("checkout").style.display="none";$("okClose").addEventListener("click",closeSheet);var oc=$("ordCopy");if(oc)oc.addEventListener("click",function(){var t=$("ordNo").textContent;function ok(){oc.textContent="اتنسخ ✓"}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){oc.textContent=t})}else{oc.textContent=t}});return}
 if(!n){
 body.innerHTML='<p class="empty">السلة فاضية — اختار جهاز وأضفه الأول</p>';
 $("checkout").style.display="none";
@@ -518,8 +518,8 @@ var trTries=0,trLockUntil=0;
 function trSearch(){
 var now=Date.now();
 if(now<trLockUntil){$("trRes").innerHTML='<span class="err2">محاولات كتير، جرب تاني بعد شوية.</span>';return}
-var id=($("trId").value||"").trim().toUpperCase().replace(/\s+/g,"");
-var ph=dig($("trPhone").value||"");
+var idd=dig($("trId").value||"");var id=idd?"MRK-"+idd:"";
+var ph=dig($("trPhone").value||"");if(/^0020\d{10}$/.test(ph))ph=ph.slice(3);else if(/^20\d{10}$/.test(ph))ph="0"+ph.slice(2);else if(/^1[0125]\d{8}$/.test(ph))ph="0"+ph;
 if(!/^MRK-\d{1,6}$/.test(id)){$("trRes").innerHTML='<span class="err2">اكتب رقم الطلب صح (مثال: MRK-1001)</span>';return}
 if(!/^01[0125][0-9]{8}$/.test(ph)){$("trRes").innerHTML='<span class="err2">اكتب رقم الموبايل صح (11 رقم)</span>';return}
 $("trRes").innerHTML='بنبحث...';
@@ -528,7 +528,7 @@ fetch(ORDER_API+"?action=status&id="+encodeURIComponent(id)+"&phone="+encodeURIC
 .then(function(r){return r.json()})
 .then(function(j){btn.disabled=false;
 if(j&&j.ok&&j.found){
-var h='حالة طلبك:<br><span class="st">'+esc(j.status)+'</span>';
+var h='رقم الطلب: <b style="direction:ltr;unicode-bidi:embed">'+esc(id)+'</b><br>حالة طلبك:<br><span class="st">'+esc(j.status)+'</span>';
 if(j.post){h+='<br>شحنتك مع البريد المصري، تقدر تتابعها من <a href="https://egyptpost.gov.eg/ar-eg/home/eservices/track-and-trace/" target="_blank" rel="noopener">موقع البريد - تتبع الشحنات</a> بكود التتبع اللي وصلك مننا.'}
 $("trRes").innerHTML=h}
 else if(j&&j.error==="rate"){trLockUntil=Date.now()+600000;$("trRes").innerHTML='<span class="err2">محاولات كتير، جرب تاني بعد شوية.</span>'}
