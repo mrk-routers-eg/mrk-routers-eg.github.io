@@ -361,7 +361,7 @@ return;
 }
 var ph=p.img?'<div class="ph"><img src="'+p.img+'" alt="'+p.name+'" loading="lazy">'+(p.imgs&&p.imgs.length>1?'<div class="thumbs">'+p.imgs.map(function(u,i){return '<button type="button" class="th'+(i?'':' on')+'" data-src="'+u+'"><img src="'+u+'" alt=""></button>'}).join("")+'</div>':'')+'</div>':'<div class="ph nophoto"><span class="lbl">الصورة قريبا</span></div>';
 if(p.noprice){
-var q=(typeof p.stock==="number")?'<p class="stock">المتاح: '+p.stock+' قطعة</p>':(p.soldout?'<p class="stock">نفذت</p>':'')'';
+var q=(typeof p.stock==="number")?'<p class="stock">المتاح: '+p.stock+' قطعة</p>':(p.soldout?'<p class="stock">نفذت</p>':'');
 h+='<div class="card">'+ph+'<div class="body"><h3>'+p.name+'</h3>'+BADGES+q+'<div class="price"><small>قريبا</small></div>'
 +'<ul class="feats">'+p.feats.map(function(f){return "<li>"+f+"</li>"}).join("")+'</ul>'+SP(p)
 +'<p>السعر هيتوفر قريبا</p>'
