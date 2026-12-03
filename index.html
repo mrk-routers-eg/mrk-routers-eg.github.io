@@ -58,6 +58,10 @@ body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-s
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin:0 0 18px;box-shadow:0 6px 24px var(--shadow)}
 .card .ph{position:relative;background:var(--ph2)}
 .card .ph img{width:100%;display:block;aspect-ratio:1/1;object-fit:cover}
+.specs{margin:0 0 12px;border:1px solid var(--line);border-radius:12px;padding:0 12px}
+.specs summary{cursor:pointer;padding:10px 0;font-weight:700;font-size:14px}
+.specs ul{margin:0 0 8px;padding:0 18px 0 0;font-size:14px;line-height:1.8;color:var(--dim)}
+.specs .fit{margin:0 0 12px;font-size:14px}
 .body{padding:16px}
 .body h3{margin:0 0 2px;font-size:20px}
 .price{font-size:30px;font-weight:800;color:var(--cyan);margin:2px 0 8px}
@@ -255,26 +259,26 @@ ul.feats li::before{content:"✓";color:var(--wa);font-weight:800;flex:none}
    منتج لسه جاهز؟ خلّيه soon:true من غير price ولا img وهيظهر كمكان محجوز */
 var PRODUCTS=[
 {id:"viva-4g",cat:"متنقل",name:"Huawei E5577Cs (Viva)",price:1000,img:"viva.jpg",
-feats:["يشتغل على كل الشبكات","تدعم هوم فورجي","اتصالات: بيحتاج ربط الـ IMEI","WE: لازم تظبط اللوكيشن مع خدمة العملاء"]},
+specs:["فور جي LTE Cat4: تحميل لحد 150 ميجا ورفع 50 ميجا", "واي فاي مزدوج 2.4 و5 جيجاهرتز", "لحد 10 أجهزة في نفس الوقت", "بطارية 1500 مللي أمبير (تشغيل لحد 6 ساعات)", "شاشة LCD بتوضح الشبكة والبطارية والاستهلاك", "شريحة عادية + مكان كارت microSD"],fit:"جهاز محمول قوي بشاشة للبيت أو السفر",feats:["يشتغل على كل الشبكات","تدعم هوم فورجي","اتصالات: بيحتاج ربط الـ IMEI","WE: لازم تظبط اللوكيشن مع خدمة العملاء"]},
 {id:"huawei-5756s",cat:"متنقل",name:"Huawei 5756s",noprice:true,img:"13-huawei-5756s.jpg?v=4",feats:["يشتغل على جميع الشركات","تدعم هوم فورجي"]},
-{id:"huawei-e5573s",cat:"متنقل",name:"Huawei E5573s",price:900,img:"14-huawei-e5573s.jpg?v=4",feats:["مفتوح لجميع الشركات","فورجي داتا"]},
-{id:"huawei-e5573c",cat:"متنقل",name:"Huawei E5573c",price:900,img:"15-huawei-e5573c.jpg?v=4",feats:["مفتوح لجميع الشركات","فورجي داتا"]},
-{id:"huawei-e5573bs",cat:"متنقل",name:"Huawei E5573Bs",price:900,img:"33-huawei-e5573bs.jpg?v=1",feats:["مفتوح لجميع الشركات","فورجي داتا"]},
-{id:"huawei-e5332",cat:"متنقل",name:"Huawei E5332 (3G)",price:450,img:"27-huawei-e5332.jpg?v=4",feats:["مفتوح لجميع الشركات","ثري جي"]},
-{id:"dlink-dwr932c",cat:"متنقل",name:"D-Link DWR-932C",price:750,img:"17-dlink-dwr932c.jpg?v=4",feats:["مفتوح لجميع الشركات","فورجي"]},
-{id:"dlink-dwr932c-2",cat:"متنقل",name:"D-Link DWR-932C (موديل 2)",price:750,img:"26-dlink-dwr932c-2.jpg?v=4",feats:["مفتوح لجميع الشركات","فورجي"]},
-{id:"dlink-dwr932",cat:"متنقل",name:"D-Link DWR-932 Viva",price:1250,img:"25-dlink-dwr932-viva.jpg?v=4",feats:["مفتوح لجميع الشركات","فورجي"]},
-{id:"dlink-dwr730",cat:"متنقل",name:"D-Link DWR-730",price:450,img:"19-dlink-dwr730.jpg?v=4",feats:["مفتوح لجميع الشركات","ثري جي"]},
-{id:"alcatel-mw40v",cat:"متنقل",name:"Alcatel MW40V",price:875,img:"20-alcatel-mw40v.jpg?v=4",feats:["مفتوح لجميع الشركات","فورجي داتا"]},
-{id:"alcatel-mw45v",cat:"متنقل",name:"Alcatel MW45V",price:750,img:"30-alcatel-mw45v-orange.jpg?v=1",feats:["شغال فور جي أورنج فقط","فورجي"]},
-{id:"alcatel-mw70vk",cat:"متنقل",name:"Alcatel MW70VK",price:1200,img:"22-alcatel-mw70vk.jpg?v=4",feats:["مفتوح لجميع الشركات","فورجي داتا"]},
-{id:"tplink-m7350",cat:"متنقل",name:"TP-Link M7350",price:1300,img:"35-tplink-m7350.jpg?v=1",feats:["مفتوح لجميع الشركات","فورجي"]},
-{id:"tplink-m7200",cat:"متنقل",name:"TP-Link M7200",price:1350,img:"34-tplink-m7200.jpg?v=1",feats:["مفتوح لجميع الشركات","فورجي"]},
-{id:"huawei-e587",cat:"متنقل",name:"Huawei E587 (3G+)",price:550,img:"31-huawei-e587.jpg?v=1",feats:["مفتوح لجميع الشركات","ثري جي بلس (DC-HSPA+ لحد 42 ميجا)"]},
+{id:"huawei-e5573s",cat:"متنقل",name:"Huawei E5573s",price:900,img:"14-huawei-e5573s.jpg?v=4",specs:["فور جي LTE Cat4: 150 ميجا تحميل / 50 رفع", "واي فاي مزدوج 2.4 و5 جيجاهرتز", "لحد 10 أجهزة", "بطارية 1500 مللي أمبير (تشغيل حوالي 4 ساعات)", "مخرجين أنتينا خارجية TS-9"],fit:"اللي في منطقة شبكتها ضعيفة ومحتاج يركب أنتينا خارجية",feats:["مفتوح لجميع الشركات","فورجي داتا"]},
+{id:"huawei-e5573c",cat:"متنقل",name:"Huawei E5573c",price:900,img:"15-huawei-e5573c.jpg?v=4",specs:["فور جي LTE: 150 ميجا تحميل / 50 رفع", "واي فاي 2.4 جيجاهرتز", "لحد 10 أجهزة واي فاي + جهاز على USB", "تشغيل لحد 4 ساعات"],fit:"استخدام يومي خفيف لموبايل ولابتوب",feats:["مفتوح لجميع الشركات","فورجي داتا"]},
+{id:"huawei-e5573bs",cat:"متنقل",name:"Huawei E5573Bs",price:900,img:"33-huawei-e5573bs.jpg?v=1",specs:["فور جي LTE: 150 ميجا تحميل / 50 رفع", "واي فاي مزدوج 2.4 و5 جيجاهرتز", "لحد 10 أجهزة", "بطارية 1500 مللي أمبير (تشغيل 4 ساعات)", "مكان كارت microSD لحد 32 جيجا"],fit:"استخدام يومي للبيت أو الشغل بواي فاي سريع",feats:["مفتوح لجميع الشركات","فورجي داتا"]},
+{id:"huawei-e5332",cat:"متنقل",name:"Huawei E5332 (3G)",price:450,img:"27-huawei-e5332.jpg?v=4",specs:["ثري جي HSPA+‎: تحميل لحد 21.6 ميجا ورفع 5.76", "واي فاي 802.11b/g/n", "لحد 5 أجهزة", "بطارية 1500 مللي أمبير", "شريحة عادية"],fit:"استخدام بسيط ورخيص لموبايل أو اتنين على الثري جي",feats:["مفتوح لجميع الشركات","ثري جي"]},
+{id:"dlink-dwr932c",cat:"متنقل",name:"D-Link DWR-932C",price:750,img:"17-dlink-dwr932c.jpg?v=4",specs:["فور جي LTE Cat4: 150 ميجا تحميل / 50 رفع", "واي فاي 802.11n/g/b", "بطارية 2000 مللي أمبير", "شريحة عادية", "لمبات LED للشبكة والبطارية"],fit:"بديل اقتصادي للبيت أو الشغل",feats:["مفتوح لجميع الشركات","فورجي"]},
+{id:"dlink-dwr932c-2",cat:"متنقل",name:"D-Link DWR-932C (موديل 2)",price:750,img:"26-dlink-dwr932c-2.jpg?v=4",specs:["فور جي LTE Cat4: 150 ميجا تحميل / 50 رفع", "واي فاي 802.11n/g/b", "بطارية 2000 مللي أمبير", "شريحة عادية", "لمبات LED للشبكة والبطارية"],fit:"بديل اقتصادي للبيت أو الشغل",feats:["مفتوح لجميع الشركات","فورجي"]},
+{id:"dlink-dwr932",cat:"متنقل",name:"D-Link DWR-932 Viva",price:1250,img:"25-dlink-dwr932-viva.jpg?v=4",specs:["فور جي LTE Cat4: 150 ميجا تحميل / 50 رفع", "واي فاي 802.11n/g/b", "بطارية 2000 مللي أمبير (تشغيل لحد 5 ساعات)", "شريحة عادية", "لمبات LED"],fit:"استخدام يومي للبيت أو السفر",feats:["مفتوح لجميع الشركات","فورجي"]},
+{id:"dlink-dwr730",cat:"متنقل",name:"D-Link DWR-730",price:450,img:"19-dlink-dwr730.jpg?v=4",specs:["ثري جي HSPA+‎: تحميل 21.6 ميجا ورفع 5.76", "واي فاي 802.11b/g", "بطارية 2000 مللي أمبير (لحد 6 ساعات)", "شاشة OLED + مكان كارت microSD"],fit:"حل ثري جي رخيص بشاشة للاستخدام الخفيف",feats:["مفتوح لجميع الشركات","ثري جي"]},
+{id:"alcatel-mw40v",cat:"متنقل",name:"Alcatel MW40V",price:875,img:"20-alcatel-mw40v.jpg?v=4",specs:["فور جي LTE: سرعة لحد 150 ميجا", "واي فاي 802.11b/g/n", "لحد 15 جهاز", "بطارية 1800 مللي أمبير (حوالي 7 ساعات)", "شريحة مايكرو + مكان كارت microSD لحد 32 جيجا"],fit:"تجميعة أجهزة كتير (لحد 15 جهاز) بسعر كويس",feats:["مفتوح لجميع الشركات","فورجي داتا"]},
+{id:"alcatel-mw45v",cat:"متنقل",name:"Alcatel MW45V",price:750,img:"30-alcatel-mw45v-orange.jpg?v=1",specs:["فور جي LTE Cat4: 150 ميجا تحميل / 50 رفع", "واي فاي 2.4 جيجاهرتز", "لحد 10 أجهزة", "بطارية 2150 مللي أمبير (حوالي 7 ساعات)"],fit:"استخدام يومي ثابت ببطارية كبيرة",feats:["شغال فور جي أورنج فقط","فورجي"]},
+{id:"alcatel-mw70vk",cat:"متنقل",name:"Alcatel MW70VK",price:1200,img:"22-alcatel-mw70vk.jpg?v=4",specs:["فور جي بلس LTE Cat7: تحميل لحد 300 ميجا ورفع 100", "واي فاي مزدوج 802.11a/b/g/n/ac", "لحد 32 جهاز", "بطارية 2150 مللي أمبير (8 ساعات تشغيل)"],fit:"أسرع فور جي عندنا، لشقة أو محل فيه أجهزة كتير",feats:["مفتوح لجميع الشركات","فورجي داتا"]},
+{id:"tplink-m7350",cat:"متنقل",name:"TP-Link M7350",price:1300,img:"35-tplink-m7350.jpg?v=1",specs:["فور جي LTE: 150 ميجا تحميل / 50 رفع", "واي فاي 2.4 جيجاهرتز 802.11b/g/n", "لحد 10 أجهزة", "بطارية 2000 مللي أمبير (8 ساعات تشغيل)", "شاشة بتوضح الاستهلاك والبطارية + مكان microSD لحد 32 جيجا"],fit:"اللي عايز يتابع استهلاكه من الشاشة ومن التطبيق",feats:["مفتوح لجميع الشركات","فورجي"]},
+{id:"tplink-m7200",cat:"متنقل",name:"TP-Link M7200",price:1350,img:"34-tplink-m7200.jpg?v=1",specs:["فور جي LTE: 150 ميجا تحميل / 50 رفع", "واي فاي 2.4 جيجاهرتز 802.11b/g/n", "لحد 10 أجهزة", "بطارية 2000 مللي أمبير (8 ساعات تشغيل)", "لمبات LED"],fit:"جهاز أبسط وأخف من M7350، من غير شاشة",feats:["مفتوح لجميع الشركات","فورجي"]},
+{id:"huawei-e587",cat:"متنقل",name:"Huawei E587 (3G+)",price:550,img:"31-huawei-e587.jpg?v=1",specs:["ثري جي بلس DC-HSPA+‎: تحميل لحد 43.2 ميجا ورفع 5.76", "واي فاي 802.11b/g/n", "لحد 5 أجهزة واي فاي + جهاز على USB", "تشغيل حوالي 4.5 ساعة", "شاشة OLED + مكان microSD"],fit:"أسرع جهاز ثري جي عندنا، للي مكمل على الثري جي",feats:["مفتوح لجميع الشركات","ثري جي بلس (DC-HSPA+ لحد 42 ميجا)"]},
 {id:"tabwd-4g",cat:"متنقل",name:"Tabwd 4G",price:650,img:"28-tabwd-4g.jpg?v=4",feats:["مفتوح لجميع الشركات","فورجي"]},
-{id:"netgear-810s",cat:"متنقل",name:"Netgear AirCard 810S",price:1500,img:"29-netgear-810s.jpg?v=4",feats:["مفتوح لجميع الشركات","فورجي"]},
-{id:"zte-mf90plus",cat:"متنقل",name:"ZTE MF90+",price:900,img:"23-zte-mf90plus.jpg?v=4",feats:["مفتوح لجميع الشركات"]},
-{id:"zte-mf910",cat:"متنقل",name:"ZTE MF910",price:900,img:"32-zte-mf910.jpg?v=1",feats:["مفتوح لجميع الشركات","فورجي"]},
+{id:"netgear-810s",cat:"متنقل",name:"Netgear AirCard 810S",price:1500,img:"29-netgear-810s.jpg?v=4",specs:["فور جي LTE Cat11: تحميل لحد 600 ميجا", "واي فاي مزدوج 2.4 و5 جيجاهرتز 802.11ac", "لحد 15 جهاز", "بطارية 2930 مللي أمبير (11 ساعة تشغيل)", "شاشة لمس 2.4 بوصة بعداد استهلاك", "مخرجين أنتينا خارجية TS-9", "بيشحن موبايلك منه (Jump Boost)"],fit:"اللي عايز أعلى سرعة وأحسن إشارة",feats:["مفتوح لجميع الشركات","فورجي"]},
+{id:"zte-mf90plus",cat:"متنقل",name:"ZTE MF90+",price:900,img:"23-zte-mf90plus.jpg?v=4",specs:["فور جي LTE Cat3: تحميل 100 ميجا ورفع 50", "لحد 10 أجهزة واي فاي", "بطارية 2300 مللي أمبير (4 إلى 6 ساعات)", "شريحة عادية + مكان microSD", "لمبات LED"],fit:"فور جي اقتصادي ببطارية كبيرة",feats:["مفتوح لجميع الشركات"]},
+{id:"zte-mf910",cat:"متنقل",name:"ZTE MF910",price:900,img:"32-zte-mf910.jpg?v=1",specs:["فور جي LTE Cat4: 150 ميجا تحميل / 50 رفع", "واي فاي مزدوج 2.4 و5 جيجاهرتز", "بطارية 2300 مللي أمبير", "مخرجين أنتينا خارجية TS-9", "شريحة عادية"],fit:"فور جي سريع بأنتينات خارجية وبطارية كبيرة",feats:["مفتوح لجميع الشركات","فورجي"]},
 {id:"soon-hawaei",cat:"هوائي",name:"راوترات هوائية",soon:true,note:"الموديلات والأسعار هتتاح قريبا"},
 {id:"soon-ardi",cat:"أرضي",name:"راوترات أرضية",soon:true,note:"الموديلات والأسعار هتتاح قريبا"}
 ];
@@ -329,6 +333,7 @@ var b=$("tabs").querySelectorAll("[data-cat]");
 for(var i=0;i<b.length;i++)b[i].addEventListener("click",function(){activeCat=this.getAttribute("data-cat");renderTabs();renderProducts()});
 }
 
+function SP(p){return p.specs?'<details class="specs"><summary>المواصفات ومناسب لـ إيه</summary><ul>'+p.specs.map(function(f){return "<li>"+f+"</li>"}).join("")+'</ul><p class="fit"><b>مناسب لـ:</b> '+p.fit+'</p></details>':""}
 var BADGES='<div class="badges"><span class="badge">Wi-Fi</span><span class="badge">SIM</span></div>';
 function renderProducts(){
 var h="";
@@ -351,7 +356,7 @@ return;
 h+='<div class="card">'+ph
 +'<div class="body"><h3>'+p.name+'</h3>'+BADGES
 +'<div class="price">'+fmt(p.price)+' <small>جنيه</small></div>'
-+'<ul class="feats">'+p.feats.map(function(f){return "<li>"+f+"</li>"}).join("")+'</ul>'
++'<ul class="feats">'+p.feats.map(function(f){return "<li>"+f+"</li>"}).join("")+'</ul>'+SP(p)
 +'<button class="btn add" type="button" data-add="'+p.id+'">أضف للسلة</button>'
 +'</div></div>';
 });
