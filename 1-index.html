@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#04141f" id="metaTheme">
+<title>MRK لخدمات الراوتر والإنترنت</title>
+<meta name="description" content="راوترات متنقلة وهوائية وأرضية. Viva 4G LTE بسعر 1000 جنيه. اطلب على واتساب 01141755917.">
+<meta property="og:title" content="MRK لخدمات الراوتر والإنترنت">
+<meta property="og:description" content="Viva 4G LTE متنقل بسعر 1000 جنيه. اطلب على واتساب.">
+<meta property="og:image" content="poster.jpg">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root,[data-theme="dark"]{
+--bg:#04141f;--card:#0a2433;--line:#17475c;--txt:#e8f6fb;--dim:#8fb3c2;
+--cyan:#35d6ff;--cyan-ink:#03212e;--wa:#25d366;--wa-dark:#04230f;
+--sheet:#072434;--field:#0c3142;--feat:#d3ecf5;--barbg:rgba(4,20,31,.92);
+--ph1:#072434;--ph2:#082a3c;--ghost:#7ff0a8;--shadow:rgba(0,0,0,.25);
+}
+[data-theme="black"]{
+--bg:#000000;--card:#0e0e0e;--line:#262626;--txt:#f2f2f2;--dim:#9a9a9a;
+--cyan:#35d6ff;--cyan-ink:#03212e;--wa:#25d366;--wa-dark:#04230f;
+--sheet:#0e0e0e;--field:#171717;--feat:#dcdcdc;--barbg:rgba(0,0,0,.92);
+--ph1:#0a0a0a;--ph2:#111111;--ghost:#7ff0a8;--shadow:rgba(0,0,0,.5);
+}
+[data-theme="light"]{
+--bg:#f2f6f9;--card:#ffffff;--line:#d7e3ea;--txt:#0c222e;--dim:#5a7585;
+--cyan:#0a8fc0;--cyan-ink:#ffffff;--wa:#1fb457;--wa-dark:#ffffff;
+--sheet:#ffffff;--field:#eef4f8;--feat:#25404f;--barbg:rgba(242,246,249,.92);
+--ph1:#e8eff4;--ph2:#dfe9ef;--ghost:#128a43;--shadow:rgba(12,34,46,.12);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--txt);line-height:1.7;transition:background .25s,color .25s}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px 120px}
+.hero{position:relative;margin:0 -16px;overflow:hidden}
+.hero img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover;object-position:top center}
+.hero .fade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,var(--bg) 98%)}
+.themebtn{position:fixed;top:12px;left:12px;z-index:45;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--barbg);backdrop-filter:blur(8px);color:var(--cyan);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;transition:transform .15s}
+.trackbtn{position:fixed;top:12px;right:12px;z-index:45;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--barbg);backdrop-filter:blur(8px);color:var(--cyan);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;transition:transform .15s}
+.tr-res{margin-top:16px;min-height:24px;font-size:15px;line-height:2;text-align:center}
+.tr-res .st{font-size:20px;font-weight:800;color:var(--cyan)}
+.tr-res a{color:var(--cyan);font-weight:700}
+.tr-res .err2{color:#ff7b7b;font-weight:700}
+.themebtn:active{transform:scale(.9)}
+.themebtn svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:14px 0 4px}
+.condnote{text-align:center;font-size:14px;font-weight:700;margin:10px 4px 2px;line-height:1.7;color:var(--text,inherit)}
+.chip{font-size:12.5px;font-weight:700;color:var(--cyan);background:rgba(53,214,255,.08);border:1px solid rgba(53,214,255,.35);border-radius:999px;padding:5px 12px}
+[data-theme="light"] .chip{background:rgba(10,143,192,.08);border-color:rgba(10,143,192,.35)}
+.sec{display:flex;align-items:baseline;justify-content:space-between;margin:26px 0 12px}
+.sec h2{font-size:19px;margin:0}
+.sec .hint{font-size:12px;color:var(--dim)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;margin:0 0 8px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;background:var(--card);border:1px solid var(--line);color:var(--dim);font-family:inherit;font-size:14px;font-weight:700;border-radius:999px;padding:8px 16px;cursor:pointer;transition:all .15s}
+.tab.on{background:var(--cyan);border-color:var(--cyan);color:var(--cyan-ink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin:0 0 18px;box-shadow:0 6px 24px var(--shadow)}
+.card .ph{position:relative;background:var(--ph2)}
+.card .ph img{width:100%;display:block;aspect-ratio:1/1;object-fit:cover}
+.specs{margin:0 0 12px;border:1px solid var(--line);border-radius:12px;padding:0 12px}
+.specs summary{cursor:pointer;padding:10px 0;font-weight:700;font-size:14px}
+.specs ul{margin:0 0 8px;padding:0 18px 0 0;font-size:14px;line-height:1.8;color:var(--dim)}
+.specs .fit{margin:0 0 12px;font-size:14px}
+.card .btn.alt{margin-top:8px}
+.body{padding:16px}
+.body h3{margin:0 0 2px;font-size:20px}
+.price{font-size:30px;font-weight:800;color:var(--cyan);margin:2px 0 8px}
+.price small{font-size:14px;color:var(--dim);font-weight:600}
+ul.feats{list-style:none;padding:0;margin:8px 0 4px}
+ul.feats li{margin:6px 0;font-size:14.5px;color:var(--feat);display:flex;gap:8px;align-items:flex-start}
+ul.feats li::before{content:"✓";color:var(--wa);font-weight:800;flex:none}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;text-decoration:none;font-weight:800;font-size:17px;padding:14px;border-radius:14px;margin-top:14px;border:0;cursor:pointer;width:100%;font-family:inherit;transition:transform .08s ease,filter .15s}
+.btn:active{transform:scale(.97)}
+.add{background:var(--cyan);color:var(--cyan-ink)}
+.add.added{background:var(--wa);color:var(--wa-dark)}
+.wa{background:var(--wa);color:var(--wa-dark)}
+.ghost{background:transparent;border:1px solid var(--wa);color:var(--ghost)}
+.card .ph.nophoto{aspect-ratio:2.4/1;display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(135deg,var(--ph1),var(--ph1) 14px,var(--ph2) 14px,var(--ph2) 28px)}
+.nophoto .lbl{font-size:13px;font-weight:800;color:var(--cyan);border:1px solid rgba(53,214,255,.4);border-radius:999px;padding:3px 14px}
+.thumbs{position:absolute;bottom:8px;right:8px;display:flex;gap:6px}
+.th{width:44px;height:44px;border-radius:8px;border:2px solid transparent;padding:0;overflow:hidden;background:#000;cursor:pointer}
+.th.on{border-color:var(--cyan)}
+.th img{width:100%;height:100%;object-fit:cover;aspect-ratio:auto}
+.badges{display:flex;gap:6px;margin:6px 0 4px}.badge{font-size:11.5px;font-weight:700;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.stock{margin:2px 0 6px;color:var(--dim);font-size:14px}
+.card .btn.wa{text-decoration:none}
+.card.soon{border-style:dashed;opacity:.85}
+.soonph{aspect-ratio:2.4/1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:repeating-linear-gradient(135deg,var(--ph1),var(--ph1) 14px,var(--ph2) 14px,var(--ph2) 28px)}
+.soonph .lbl{font-size:13px;font-weight:800;color:var(--cyan);border:1px solid rgba(53,214,255,.4);border-radius:999px;padding:3px 14px}
+.card.soon .body p{margin:4px 0 0;color:var(--dim);font-size:14px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:16px 0}
+.box h3{margin:0 0 8px;font-size:17px}
+.box ul{padding:0 20px 0 0;margin:6px 0}
+.box li{margin:5px 0;font-size:14.5px}
+.num{direction:ltr;unicode-bidi:embed;display:inline-block}
+.steps{list-style:none;padding:0;margin:8px 0 0;counter-reset:st}
+.steps li{display:flex;gap:11px;align-items:flex-start;margin:10px 0;font-size:14.5px;color:var(--feat)}
+.steps li::before{counter-increment:st;content:counter(st);flex:none;width:26px;height:26px;border-radius:50%;background:rgba(53,214,255,.12);border:1px solid rgba(53,214,255,.4);color:var(--cyan);font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;color:var(--dim);font-size:13px;margin:26px 0 8px}
+.bar{position:fixed;bottom:0;right:0;left:0;z-index:40;display:none;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--barbg);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+.bar.show{display:block}
+.bar button{display:flex;align-items:center;justify-content:space-between;width:100%;max-width:560px;margin:0 auto;background:var(--wa);color:var(--wa-dark);border:0;border-radius:14px;padding:13px 18px;font-family:inherit;font-size:16px;font-weight:800;cursor:pointer}
+.bar .count{background:rgba(0,0,0,.22);border-radius:999px;min-width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;font-size:14px;padding:0 7px}
+.bar.bump button{animation:bump .35s}
+@keyframes bump{30%{transform:scale(1.04)}}
+.backdrop{position:fixed;inset:0;background:rgba(1,8,14,.66);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .25s;z-index:50}
+.backdrop.open{opacity:1;pointer-events:auto}
+.sheet{position:fixed;bottom:0;right:0;left:0;z-index:60;background:var(--sheet);border-radius:22px 22px 0 0;border-top:1px solid var(--line);max-height:88vh;display:flex;flex-direction:column;transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.9,.25,1)}
+.sheet.open{transform:translateY(0)}
+.sheet .grab{width:44px;height:5px;border-radius:99px;background:var(--line);margin:10px auto 2px}
+.sheet .sh-head{display:flex;align-items:center;justify-content:space-between;padding:8px 18px 10px;border-bottom:1px solid var(--line)}
+.sheet .sh-head h2{margin:0;font-size:18px}
+.x{background:none;border:1px solid var(--line);color:var(--dim);width:34px;height:34px;border-radius:10px;font-size:17px;cursor:pointer}
+.sh-body{overflow-y:auto;padding:6px 18px}
+.ci{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.ci img{width:62px;height:62px;border-radius:12px;object-fit:cover;border:1px solid var(--line)}
+.ci .nm{flex:1;min-width:0}
+.ci .nm b{display:block;font-size:14.5px}
+.ci .nm span{color:var(--cyan);font-weight:800;font-size:14px}
+.qty{display:flex;align-items:center;gap:10px}
+.qty button{width:30px;height:30px;border-radius:9px;border:1px solid var(--line);background:var(--field);color:var(--txt);font-size:17px;font-weight:800;cursor:pointer;line-height:1}
+.qty b{min-width:18px;text-align:center}
+.rm{background:none;border:0;color:#ff7b7b;font-size:12px;cursor:pointer;padding:4px 0}
+.empty{text-align:center;color:var(--dim);padding:34px 0;font-size:14.5px}
+.ship{margin:14px 0 4px}
+.ship h4{margin:0 0 8px;font-size:14.5px;color:var(--dim)}
+.ship label{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--field);border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin:8px 0;cursor:pointer;font-size:14px;color:var(--txt)}
+.ship label.sel{border-color:var(--cyan);box-shadow:0 0 0 1px var(--cyan) inset}
+.ship .r{display:flex;align-items:center;gap:9px}
+.ship input{accent-color:var(--cyan);width:17px;height:17px;margin:0}
+.ship b{color:var(--cyan)}
+.fields{margin:14px 0 4px}
+.fields h4{margin:0 0 8px;font-size:14.5px;color:var(--dim)}
+.fields input{width:100%;background:var(--field);border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin:0 0 8px;color:var(--txt);font-family:inherit;font-size:14.5px;outline:none}
+.fields input:focus,.pay input[type=tel]:focus{border-color:var(--cyan)}
+.pay{margin:14px 0 4px;background:var(--field);border:1px solid var(--line);border-radius:14px;padding:12px 13px}
+.pay h4{margin:0 0 6px;font-size:14.5px;color:var(--dim)}
+.pay p{margin:0 0 8px;font-size:13.5px;line-height:1.7;color:var(--feat)}
+.pay p b{color:var(--cyan)}
+.pay .wal{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border:1px solid var(--cyan);border-radius:12px;padding:9px 13px;margin:0 0 8px}
+.pay .wal b{font-size:19px;letter-spacing:1px;color:var(--txt);direction:ltr}
+.pay .wal button{background:var(--cyan);color:var(--cyan-ink);border:0;border-radius:9px;font-family:inherit;font-weight:800;font-size:13px;padding:7px 14px;cursor:pointer}
+.pay input[type=tel]{width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin:0 0 8px;color:var(--txt);font-family:inherit;font-size:14.5px;outline:none}
+.pay input[type=tel]::placeholder{color:var(--dim)}
+.pay .chk{display:flex;align-items:flex-start;gap:9px;font-size:13.5px;line-height:1.6;color:var(--txt);cursor:pointer}
+.pay .chk input{accent-color:var(--cyan);width:18px;height:18px;margin:2px 0 0;flex:none}
+.err{display:none;margin:0 0 8px;font-size:13.5px;font-weight:700;color:#ff7b7b;text-align:center}
+.err.show{display:block}
+.fields input::placeholder{color:var(--dim)}
+.tot{border-top:1px solid var(--line);margin-top:10px;padding:12px 0 4px;font-size:14.5px}
+.tot .row{display:flex;justify-content:space-between;margin:4px 0;color:var(--feat)}
+.tot .grand{font-size:18px;font-weight:800;color:var(--txt)}
+.tot .grand b{color:var(--cyan)}
+.sh-foot{padding:10px 18px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.note{font-size:12px;color:var(--dim);text-align:center;margin:8px 0 0}
+.toast{position:fixed;top:14px;right:50%;transform:translate(50%,-70px);background:var(--wa);color:var(--wa-dark);font-weight:800;font-size:14px;border-radius:999px;padding:9px 20px;z-index:80;transition:transform .3s;box-shadow:0 8px 24px rgba(0,0,0,.4);white-space:nowrap}
+.toast.show{transform:translate(50%,0)}
+.shot{display:block;margin:8px 0;padding:11px;border:1px dashed var(--line,#4a6a7a);border-radius:10px;text-align:center;cursor:pointer;font-weight:700}.shot input{display:none}.shotname{font-size:12px;opacity:.8;margin-bottom:6px;word-break:break-all}
+.okbox{text-align:center;padding:28px 8px}.okic{width:64px;height:64px;border-radius:50%;background:#25d366;color:#04141f;font-size:38px;line-height:64px;margin:0 auto 14px;font-weight:900}.okbox h3{margin:0 0 10px;font-size:22px}.okbox p{margin:6px 0;line-height:1.7}.okbox .btn{margin-top:16px;width:100%}
+</style>
+</head>
+<body>
+<button class="themebtn" id="themeBtn" type="button" aria-label="تغيير المظهر"></button>
+<button class="trackbtn" id="trackBtn" type="button" aria-label="تتبع طلبك"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><line x1="16" y1="16" x2="21" y2="21"/></svg></button>
+<div class="wrap">
+
+<header class="hero">
+<img src="poster.jpg" alt="MRK لخدمات الراوتر والإنترنت">
+</header>
+
+<div class="chips">
+<span class="chip">شحن لكل المحافظات</span>
+<span class="chip">أجهزة مفتوحة الشبكات</span>
+<span class="chip">الطلب على واتساب</span>
+</div>
+<p class="condnote">ليه تدفع تمن الجديد؟ رواتر 4G استيراد بحالة كويسة بأسعار تبدأ من 400 جنيه</p>
+
+<div class="sec">
+<h2>المنتجات</h2>
+<span class="hint">اختار وأضف للسلة</span>
+</div>
+
+<div class="tabs" id="tabs"></div>
+<div id="products"></div>
+
+<div class="box">
+<h3>إزاي تطلب؟</h3>
+<ol class="steps">
+<li>اختار الأجهزة وأضفها للسلة</li>
+<li>افتح السلة، حدد طريقة الشحن واكتب اسمك وعنوانك</li>
+<li>دوس «إتمام الطلب» — واتساب هيتفتح برسالة جاهزة، ابعتها وهنأكد معاك</li>
+</ol>
+</div>
+
+<div class="box">
+<h3>الشحن</h3>
+<ul>
+<li>بالبريد لمكتب البريد: 75 جنيه</li>
+<li>بالبريد لحد الباب: 125 جنيه</li>
+<li>الشحن بيتدفع مقدما</li>
+<li>الشحن في خلال يومين لأربع أيام عمل، ماعدا الجمعة والسبت إجازة</li>
+<li>للجادين في الشراء فقط</li>
+</ul>
+</div>
+
+<div class="box">
+<h3>تواصل معانا</h3>
+<p style="margin:0 0 4px">واتساب: <span class="num">01141755917</span></p>
+<a class="btn ghost" href="https://wa.me/201141755917" rel="noopener">كلمنا على واتساب</a>
+</div>
+
+<p class="foot">MRK لخدمات الراوتر والإنترنت</p>
+</div>
+
+<div class="bar" id="bar">
+<button id="barBtn" type="button">
+<span>السلة <span class="count" id="barCount">0</span></span>
+<span id="barTotal">0 جنيه</span>
+</button>
+</div>
+
+<div class="backdrop" id="backdrop"></div>
+<div class="sheet" id="sheet" role="dialog" aria-label="سلة المشتريات">
+<div class="grab"></div>
+<div class="sh-head">
+<h2>سلة المشتريات</h2>
+<button class="x" id="closeSheet" type="button" aria-label="إغلاق">✕</button>
+</div>
+<div class="sh-body" id="sheetBody"></div>
+<div class="sh-foot">
+<p class="err" id="err"></p>
+<button class="btn wa" id="checkout" type="button">تأكيد الطلب</button>
+<p class="note">الطلب بيتسجل هنا على الموقع، وهنتواصل معاك على واتساب بعد ما نتأكد من التحويل</p>
+</div>
+</div>
+
+<div class="backdrop" id="trBackdrop"></div>
+<div class="sheet" id="trSheet" role="dialog" aria-label="تتبع طلبك">
+<div class="grab"></div>
+<div class="sh-head">
+<h2>تتبع طلبك</h2>
+<button class="x" id="trClose" type="button" aria-label="إغلاق">✕</button>
+</div>
+<div class="sh-body">
+<div class="fields">
+<input id="trId" type="text" placeholder="رقم الطلب (مثال: MRK-1001)" autocomplete="off" style="direction:ltr;text-align:right">
+<input id="trPhone" type="tel" inputmode="numeric" placeholder="رقم الموبايل اللي اتطلب بيه" autocomplete="off">
+</div>
+<div class="tr-res" id="trRes"></div>
+</div>
+<div class="sh-foot">
+<button class="btn wa" id="trGo" type="button">بحث</button>
+</div>
+</div>
+
+<div class="toast" id="toast">اتضاف للسلة ✓</div>
+
+<script>
+/* ========== منتجات MRK — إضافة منتج جديد = سطر واحد هنا ==========
+   cat: متنقل / هوائي / أرضي — price بالجنيه — img اسم ملف الصورة
+   منتج لسه جاهز؟ خلّيه soon:true من غير price ولا img وهيظهر كمكان محجوز */
+var PRODUCTS=[
+{id:"viva-4g",cat:"متنقل",name:"Huawei E5577Cs (Viva)",price:1000,img:"viva.jpg",
+specs:["فور جي LTE Cat4: تحميل لحد 150 ميجا ورفع 50 ميجا", "واي فاي مزدوج 2.4 و5 جيجاهرتز", "لحد 10 أجهزة في نفس الوقت", "بطارية 1500 مللي أمبير (تشغيل لحد 6 ساعات)", "شاشة LCD بتوضح الشبكة والبطارية والاستهلاك", "شريحة عادية + مكان كارت microSD"],fit:"جهاز محمول قوي بشاشة للبيت أو السفر",feats:["يشتغل على كل الشبكات","بيدعم تشغيل شريحة هوم فورجي لكل الشركات","اتصالات: بيحتاج ربط الـ IMEI","WE: لازم تظبط اللوكيشن مع خدمة العملاء"]},
+{id:"huawei-5756s",cat:"متنقل",name:"Huawei E5756s-2",noprice:true,img:"13-huawei-5756s.jpg?v=4",specs:["واي فاي 2.4 جيجاهرتز","لحد 10 أجهزة في نفس الوقت","بطارية 3000 مللي أمبير غير قابلة للفك (تشغيل لحد 10 ساعات)","شاشة TFT","شريحة عادية (ميني SIM)","مكان كارت microSD","مخرج أنتينا خارجية"],fit:"اللي عايز بطارية تعيش طول اليوم ويشغل لحد 10 أجهزة",feats:["يشتغل على جميع الشركات","بيدعم تشغيل شريحة هوم فورجي لكل الشركات"]},
+{id:"huawei-e5573s",cat:"متنقل",name:"Huawei E5573s",price:900,img:"14-huawei-e5573s.jpg?v=4",specs:["فور جي LTE Cat4: 150 ميجا تحميل / 50 رفع", "واي فاي مزدوج 2.4 و5 جيجاهرتز", "لحد 10 أجهزة", "بطارية 1500 مللي أمبير (تشغيل حوالي 4 ساعات)", "مخرجين أنتينا خارجية TS-9"],fit:"اللي في منطقة شبكتها ضعيفة ومحتاج يركب أنتينا خارجية",feats:["مفتوح لجميع الشركات","فورجي داتا"]},
+{id:"huawei-e5573c",cat:"متنقل",name:"Huawei E5573c",price:900,img:"15-huawei-e5573c.jpg?v=4",specs:["فور جي LTE: 150 ميجا تحميل / 50 رفع", "واي فاي 2.4 جيجاهرتز", "لحد 10 أجهزة واي فاي + جهاز على USB", "تشغيل لحد 4 ساعات"],fit:"استخدام يومي خفيف لموبايل ولابتوب",feats:["مفتوح لجميع الشركات","فورجي داتا"]},
+{id:"huawei-e5573bs",cat:"متنقل",name:"Huawei E5573Bs",price:900,img:"33-huawei-e5573bs.jpg?v=1",specs:["فور جي LTE: 150 ميجا تحميل / 50 رفع", "واي فاي مزدوج 2.4 و5 جيجاهرتز", "لحد 10 أجهزة", "بطارية 1500 مللي أمبير (تشغيل 4 ساعات)", "مكان كارت microSD لحد 32 جيجا"],fit:"استخدام يومي للبيت أو الشغل بواي فاي سريع",feats:["مفتوح لجميع الشركات","فورجي داتا"]},
+{id:"huawei-e5332",cat:"متنقل",name:"Huawei E5332 (3G)",price:450,img:"27-huawei-e5332.jpg?v=4",specs:["ثري جي HSPA+‎: تحميل لحد 21.6 ميجا ورفع 5.76", "واي فاي 802.11b/g/n", "لحد 5 أجهزة", "بطارية 1500 مللي أمبير", "شريحة عادية"],fit:"استخدام بسيط ورخيص لموبايل أو اتنين على الثري جي",feats:["مفتوح لجميع الشركات","ثري جي"]},
+{id:"dlink-dwr932c",cat:"متنقل",name:"D-Link DWR-932C",price:750,img:"17-dlink-dwr932c.jpg?v=5",specs:["فور جي LTE Cat4: 150 ميجا تحميل / 50 رفع", "واي فاي 802.11n/g/b", "بطارية 2000 مللي أمبير", "شريحة عادية", "لمبات LED للشبكة والبطارية"],fit:"بديل اقتصادي للبيت أو الشغل",feats:["مفتوح لجميع الشركات","فورجي"]},
+{id:"dlink-dwr932c-2",cat:"متنقل",name:"D-Link DWR-932C (موديل 2)",price:750,img:"26-dlink-dwr932c-2.jpg?v=4",specs:["فور جي LTE Cat4: 150 ميجا تحميل / 50 رفع", "واي فاي 802.11n/g/b", "بطارية 2000 مللي أمبير", "شريحة عادية", "لمبات LED للشبكة والبطارية"],fit:"بديل اقتصادي للبيت أو الشغل",feats:["مفتوح لجميع الشركات","فورجي"]},
+{id:"dlink-dwr932",cat:"متنقل",name:"D-Link DWR-932 Viva",price:1250,img:"25-dlink-dwr932-viva.jpg?v=4",specs:["فور جي LTE Cat4: 150 ميجا تحميل / 50 رفع", "واي فاي 802.11n/g/b", "بطارية 2000 مللي أمبير (تشغيل لحد 5 ساعات)", "شريحة عادية", "لمبات LED"],fit:"استخدام يومي للبيت أو السفر",feats:["مفتوح لجميع الشركات","فورجي"]},
+{id:"dlink-dwr730",cat:"متنقل",name:"D-Link DWR-730",price:450,img:"19-dlink-dwr730.jpg?v=5",specs:["ثري جي HSPA+‎: تحميل 21.6 ميجا ورفع 5.76", "واي فاي 802.11b/g", "بطارية 2000 مللي أمبير (لحد 6 ساعات)", "شاشة OLED + مكان كارت microSD"],fit:"حل ثري جي رخيص بشاشة للاستخدام الخفيف",feats:["مفتوح لجميع الشركات","ثري جي"]},
+{id:"alcatel-mw40v",cat:"متنقل",name:"Alcatel MW40V",price:875,img:"20-alcatel-mw40v.jpg?v=4",specs:["فور جي LTE: سرعة لحد 150 ميجا", "واي فاي 802.11b/g/n", "لحد 15 جهاز", "بطارية 1800 مللي أمبير (حوالي 7 ساعات)", "شريحة مايكرو + مكان كارت microSD لحد 32 جيجا"],fit:"تجميعة أجهزة كتير (لحد 15 جهاز) بسعر كويس",feats:["مفتوح لجميع الشركات","فورجي داتا"]},
+{id:"alcatel-mw45v",cat:"متنقل",name:"Alcatel MW45V",price:750,img:"30-alcatel-mw45v-orange.jpg?v=1",specs:["فور جي LTE Cat4: 150 ميجا تحميل / 50 رفع", "واي فاي 2.4 جيجاهرتز", "لحد 10 أجهزة", "بطارية 2150 مللي أمبير (حوالي 7 ساعات)"],fit:"استخدام يومي ثابت ببطارية كبيرة",feats:["شغال على أورنج فقط","فورجي"]},
+{id:"alcatel-mw70vk",cat:"متنقل",name:"Alcatel MW70VK",price:1200,img:"22-alcatel-mw70vk.jpg?v=4",specs:["فور جي بلس LTE Cat7: تحميل لحد 300 ميجا ورفع 100", "واي فاي مزدوج 802.11a/b/g/n/ac", "لحد 32 جهاز", "بطارية 2150 مللي أمبير (8 ساعات تشغيل)"],fit:"أسرع فور جي عندنا، لشقة أو محل فيه أجهزة كتير",feats:["مفتوح لجميع الشركات","فورجي داتا"]},
+{id:"tplink-m7350",cat:"متنقل",name:"TP-Link M7350",price:1300,img:"35-tplink-m7350.jpg?v=1",specs:["فور جي LTE: 150 ميجا تحميل / 50 رفع", "واي فاي 2.4 جيجاهرتز 802.11b/g/n", "لحد 10 أجهزة", "بطارية 2000 مللي أمبير (8 ساعات تشغيل)", "شاشة بتوضح الاستهلاك والبطارية + مكان microSD لحد 32 جيجا"],fit:"اللي عايز يتابع استهلاكه من الشاشة ومن التطبيق",feats:["مفتوح لجميع الشركات","فورجي"]},
+{id:"tplink-m7200",cat:"متنقل",name:"TP-Link M7200",price:1350,img:"34-tplink-m7200.jpg?v=1",specs:["فور جي LTE: 150 ميجا تحميل / 50 رفع", "واي فاي 2.4 جيجاهرتز 802.11b/g/n", "لحد 10 أجهزة", "بطارية 2000 مللي أمبير (8 ساعات تشغيل)", "لمبات LED"],fit:"جهاز أبسط وأخف من M7350، من غير شاشة",feats:["مفتوح لجميع الشركات","فورجي"]},
+{id:"huawei-e587",cat:"متنقل",name:"Huawei E587 (3G+)",price:550,img:"31-huawei-e587.jpg?v=1",specs:["ثري جي بلس DC-HSPA+‎: تحميل لحد 43.2 ميجا ورفع 5.76", "واي فاي 802.11b/g/n", "لحد 5 أجهزة واي فاي + جهاز على USB", "تشغيل حوالي 4.5 ساعة", "شاشة OLED + مكان microSD"],fit:"أسرع جهاز ثري جي عندنا، للي مكمل على الثري جي",feats:["مفتوح لجميع الشركات","ثري جي بلس (DC-HSPA+ لحد 42 ميجا)"]},
+{id:"tabwd-4g",cat:"متنقل",name:"Tabwd 4G",price:650,img:"28-tabwd-4g.jpg?v=4",feats:["مفتوح لجميع الشركات","فورجي"]},
+{id:"netgear-810s",cat:"متنقل",name:"Netgear AirCard 810S",price:1500,img:"29-netgear-810s.jpg?v=4",specs:["فور جي LTE Cat11: تحميل لحد 600 ميجا", "واي فاي مزدوج 2.4 و5 جيجاهرتز 802.11ac", "لحد 15 جهاز", "بطارية 2930 مللي أمبير (11 ساعة تشغيل)", "شاشة لمس 2.4 بوصة بعداد استهلاك", "مخرجين أنتينا خارجية TS-9", "بيشحن موبايلك منه (Jump Boost)"],fit:"اللي عايز أعلى سرعة وأحسن إشارة",feats:["مفتوح لجميع الشركات","فورجي"]},
+{id:"zte-mf90plus",cat:"متنقل",name:"ZTE MF90+",price:900,img:"23-zte-mf90plus.jpg?v=4",specs:["فور جي LTE Cat3: تحميل 100 ميجا ورفع 50", "لحد 10 أجهزة واي فاي", "بطارية 2300 مللي أمبير (4 إلى 6 ساعات)", "شريحة عادية + مكان microSD", "لمبات LED"],fit:"فور جي اقتصادي ببطارية كبيرة",feats:["مفتوح لجميع الشركات"]},
+{id:"zte-mf910",cat:"متنقل",name:"ZTE MF910",price:900,img:"32-zte-mf910.jpg?v=1",specs:["فور جي LTE Cat4: 150 ميجا تحميل / 50 رفع", "واي فاي مزدوج 2.4 و5 جيجاهرتز", "بطارية 2300 مللي أمبير", "مخرجين أنتينا خارجية TS-9", "شريحة عادية"],fit:"فور جي سريع بأنتينات خارجية وبطارية كبيرة",feats:["مفتوح لجميع الشركات","فورجي"]},
+{id:"zte-mf79u",cat:"متنقل",title:"ZTE MF79U (دونجل اتصالات)",name:"ZTE MF79U اتصالات - بدون شاحن",price:400,img:"36-zte-mf79u.jpg?v=1",imgs:["36-zte-mf79u.jpg?v=1","37-zte-mf79u-adapter.jpg?v=2"],alt:{id:"zte-mf79u-ch",label:"مع الشاحن",price:500},specs:["فور جي LTE Cat4: تحميل لحد 150 ميجا ورفع 50 ميجا","واي فاي 2.4 جيجاهرتز 802.11b/g/n","لحد 10 أجهزة واي فاي","من غير بطارية: بيشتغل من أي منفذ USB (لابتوب، شاحن موبايل، باور بانك، أو العربية)","منفذ USB-A + مكان كارت microSD + مخرجين أنتينا خارجية TS-9","شريحة مايكرو SIM","لمبتين LED (فور جي وواي فاي)"],fit:"اللي عايز نت في العربية أو على اللابتوب، أو راوتر صغير يوصله في أي شاحن، والأنتينا الخارجية للأماكن ضعيفة الشبكة",feats:["دونجل USB بيطلع واي فاي","شغال على اتصالات فقط"]},
+{id:"zte-mf79u-ch",cat:"متنقل",hide:true,name:"ZTE MF79U اتصالات - مع الشاحن",price:500,img:"36-zte-mf79u.jpg?v=1",feats:[]},
+{id:"soon-hawaei",cat:"هوائي",name:"راوترات هوائية",soon:true,note:"الموديلات والأسعار هتتاح قريبا"},
+{id:"soon-ardi",cat:"أرضي",name:"راوترات أرضية",soon:true,note:"الموديلات والأسعار هتتاح قريبا"}
+];
+var SHIPPING=[
+{id:"office",label:"بالبريد لمكتب البريد",price:75},
+{id:"door",label:"بالبريد لحد الباب",price:125}
+];
+var WA_NUMBER="201141755917";
+var WALLET="01015397247";
+var ORDER_API="https://script.google.com/macros/s/AKfycbzc1mk4RL05AVEIY3fGBKUKgufYNfMQThA0VqskexiT1K5rqersJMIyQ8FxLun4ssKubQ/exec";
+var CATS=["الكل","متنقل","هوائي","أرضي"];
+/* ================================================================ */
+
+var THEMES=["dark","black","light"];
+var ICONS={
+dark:'<svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>',
+black:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="currentColor" stroke="none"/></svg>',
+light:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></svg>'};
+var THEME_BG={dark:"#04141f",black:"#000000",light:"#f2f6f9"};
+var theme="dark";
+try{theme=localStorage.getItem("mrk_theme")||"dark"}catch(e){}
+if(THEMES.indexOf(theme)<0)theme="dark";
+function applyTheme(t){
+theme=t;document.documentElement.setAttribute("data-theme",t);
+document.getElementById("metaTheme").setAttribute("content",THEME_BG[t]);
+document.getElementById("themeBtn").innerHTML=ICONS[t];
+try{localStorage.setItem("mrk_theme",t)}catch(e){}
+}
+document.getElementById("themeBtn").addEventListener("click",function(){
+applyTheme(THEMES[(THEMES.indexOf(theme)+1)%THEMES.length]);
+});
+applyTheme(theme);
+
+var cart={};
+try{cart=JSON.parse(localStorage.getItem("mrk_cart")||"{}")}catch(e){cart={}}
+var shipId="office";
+var activeCat="الكل";
+var $=function(id){return document.getElementById(id)};
+
+function fmt(n){return n.toLocaleString("en-US").replace(/,/g,"")}
+function save(){try{localStorage.setItem("mrk_cart",JSON.stringify(cart))}catch(e){}}
+function prod(id){for(var i=0;i<PRODUCTS.length;i++)if(PRODUCTS[i].id===id)return PRODUCTS[i];return null}
+function count(){var n=0;for(var k in cart)n+=cart[k];return n}
+function subtotal(){var s=0;for(var k in cart){var p=prod(k);if(p&&!p.soon&&!p.noprice)s+=p.price*cart[k]}return s}
+function ship(){for(var i=0;i<SHIPPING.length;i++)if(SHIPPING[i].id===shipId)return SHIPPING[i];return SHIPPING[0]}
+
+function renderTabs(){
+var h="";
+CATS.forEach(function(c){h+='<button class="tab'+(c===activeCat?" on":"")+'" type="button" data-cat="'+c+'">'+c+'</button>'});
+$("tabs").innerHTML=h;
+var b=$("tabs").querySelectorAll("[data-cat]");
+for(var i=0;i<b.length;i++)b[i].addEventListener("click",function(){activeCat=this.getAttribute("data-cat");renderTabs();renderProducts()});
+}
+
+function SP(p){return p.specs?'<details class="specs"><summary>المواصفات ومناسب لـ إيه</summary><ul>'+p.specs.map(function(f){return "<li>"+f+"</li>"}).join("")+'</ul><p class="fit"><b>مناسب لـ:</b> '+p.fit+'</p></details>':""}
+var BADGES='<div class="badges"><span class="badge">Wi-Fi</span><span class="badge">SIM</span></div>';
+function renderProducts(){
+var h="";
+PRODUCTS.forEach(function(p){
+if(activeCat!=="الكل"&&p.cat!==activeCat)return;if(p.hide)return;
+if(p.soon){
+h+='<div class="card soon"><div class="soonph"><span class="lbl">قريبا</span></div>'
++'<div class="body"><h3>'+p.name+'</h3><p>'+(p.note||"قريبا")+'</p></div></div>';
+return;
+}
+var ph=p.img?'<div class="ph"><img src="'+p.img+'" alt="'+p.name+'" loading="lazy">'+(p.imgs&&p.imgs.length>1?'<div class="thumbs">'+p.imgs.map(function(u,i){return '<button type="button" class="th'+(i?'':' on')+'" data-src="'+u+'"><img src="'+u+'" alt=""></button>'}).join("")+'</div>':'')+'</div>':'<div class="ph nophoto"><span class="lbl">الصورة قريبا</span></div>';
+if(p.noprice){
+var q=(typeof p.stock==="number")?'<p class="stock">المتاح: '+p.stock+' قطعة</p>':'';
+h+='<div class="card">'+ph+'<div class="body"><h3>'+p.name+'</h3>'+BADGES+q+'<div class="price"><small>قريبا</small></div>'
++'<ul class="feats">'+p.feats.map(function(f){return "<li>"+f+"</li>"}).join("")+'</ul>'+SP(p)
++'<p>السعر هيتوفر قريبا</p>'
++'</div></div>';
+return;
+}
+h+='<div class="card">'+ph
++'<div class="body"><h3>'+(p.title||p.name)+'</h3>'+BADGES
++'<div class="price">'+(p.alt?'<small>من </small>':'')+fmt(p.price)+' <small>جنيه</small></div>'
++'<ul class="feats">'+p.feats.map(function(f){return "<li>"+f+"</li>"}).join("")+'</ul>'+SP(p)
++(p.alt?'<button class="btn add" type="button" data-add="'+p.id+'">أضف بدون شاحن ('+fmt(p.price)+')</button><button class="btn add alt" type="button" data-add="'+p.alt.id+'">أضف '+p.alt.label+' ('+fmt(p.alt.price)+')</button>':'<button class="btn add" type="button" data-add="'+p.id+'">أضف للسلة</button>')
++'</div></div>';
+});
+if(!h)h='<p class="empty">مفيش منتجات في القسم ده لسه</p>';
+$("products").innerHTML=h;
+var ths=document.querySelectorAll(".th");
+for(var j=0;j<ths.length;j++)ths[j].addEventListener("click",function(){var ph=this.closest(".ph");ph.querySelector("img").src=this.getAttribute("data-src");var sib=ph.querySelectorAll(".th");for(var q=0;q<sib.length;q++)sib[q].classList.remove("on");this.classList.add("on")});
+var btns=document.querySelectorAll("[data-add]");
+for(var i=0;i<btns.length;i++)btns[i].addEventListener("click",function(){add(this.getAttribute("data-add"),this)});
+}
+
+function add(id,btn){
+cart[id]=(cart[id]||0)+1;save();renderBar();renderSheet();
+if(btn){var t=btn.textContent;btn.classList.add("added");btn.textContent="في السلة ✓";setTimeout(function(){btn.classList.remove("added");btn.textContent=t},1200)}
+var b=$("bar");b.classList.remove("bump");void b.offsetWidth;b.classList.add("bump");
+toast();
+}
+function setQty(id,q){
+if(q<=0)delete cart[id];else cart[id]=q;
+save();renderBar();renderSheet();
+}
+function toast(){var t=$("toast");t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("show")},1400)}
+
+function renderBar(){
+var n=count();
+$("bar").classList.toggle("show",n>0);
+$("barCount").textContent=n;
+$("barTotal").textContent=fmt(subtotal())+" جنيه";
+}
+
+function renderSheet(){
+var body=$("sheetBody"),n=count();
+if(n)window._done=null;
+var ft=document.querySelector(".sh-foot .note");if(ft)ft.style.display=window._done?"none":"";
+if(!n&&window._done){body.innerHTML='<div class="okbox"><div class="okic">✓</div><h3>طلبك اتسجل</h3><p>رقم طلبك: <b>'+esc(window._done)+'</b></p><p>هنتواصل معاك على واتساب بعد ما نتأكد من التحويل، ونبلغك أول ما الطلب يتشحن.</p><p>الشحن في خلال يومين لأربع أيام عمل، ماعدا الجمعة والسبت إجازة.</p><p>احفظ رقم الطلب، وتقدر تتابع حالته في أي وقت من أيقونة البحث اللي فوق.</p><button type="button" class="btn" id="okClose">تمام</button></div>';$("checkout").style.display="none";$("okClose").addEventListener("click",closeSheet);return}
+if(!n){
+body.innerHTML='<p class="empty">السلة فاضية — اختار جهاز وأضفه الأول</p>';
+$("checkout").style.display="none";
+return;
+}
+$("checkout").style.display="";
+var h="";
+for(var k in cart){
+var p=prod(k);if(!p||p.soon)continue;
+h+='<div class="ci"><img src="'+p.img+'" alt="">'
++'<div class="nm"><b>'+p.name+'</b><span>'+fmt(p.price*cart[k])+' جنيه</span><br>'
++'<button class="rm" type="button" data-rm="'+k+'">حذف</button></div>'
++'<div class="qty"><button type="button" data-dec="'+k+'">−</button><b>'+cart[k]+'</b><button type="button" data-inc="'+k+'">+</button></div>'
++'</div>';
+}
+h+='<div class="ship"><h4>طريقة الشحن</h4>';
+SHIPPING.forEach(function(s){
+h+='<label class="'+(s.id===shipId?"sel":"")+'"><span class="r"><input type="radio" name="ship" value="'+s.id+'"'+(s.id===shipId?" checked":"")+'> '+s.label+'</span><b>'+s.price+' جنيه</b></label>';
+});
+h+='</div><div class="fields"><h4>بياناتك للتوصيل</h4>'
++'<input id="fName" type="text" placeholder="الاسم" value="'+esc(fNameVal())+'">'
++'<input id="fAddr" type="text" placeholder="المحافظة والعنوان" value="'+esc(fAddrVal())+'">'
++'<input id="fPhone" type="tel" inputmode="numeric" placeholder="رقم موبايلك" value="'+esc(fPhoneVal())+'"></div>';
+var st=subtotal(),sh=ship();
+h+='<div class="pay"><h4>مصاريف الشحن مقدم</h4>'
++'<p>حوّل <b>'+sh.price+' جنيه</b> مصاريف الشحن ('+sh.label+') على المحفظة دي، وبعدها ابعت سكرين التحويل على واتساب مع الطلب:</p>'
++'<div class="wal"><b id="walNum">'+WALLET+'</b><button type="button" id="copyWal">نسخ الرقم</button></div>'
++'<input id="fSender" type="tel" inputmode="numeric" placeholder="الرقم اللي حولت منه" value="'+esc(fSenderVal())+'">'
++(ORDER_API?'<label class="shot">ارفع سكرين التحويل<input id="fShot" type="file" accept="image/*"></label><div id="shotName" class="shotname"></div><input id="fWeb" type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;height:0;width:0">':'')+'<label class="chk"><input type="checkbox" id="fPaid"'+(window._fc?" checked":"")+'> حولت مصاريف الشحن'+(ORDER_API?' ورفعت السكرين':' وهبعت سكرين التحويل على واتساب')+'</label></div>';
+h+='<div class="tot">'
++'<div class="row"><span>المنتجات</span><span>'+fmt(st)+' جنيه</span></div>'
++'<div class="row"><span>الشحن</span><span>'+fmt(sh.price)+' جنيه</span></div>'
++'<div class="row grand"><span>الإجمالي</span><b>'+fmt(st+sh.price)+' جنيه</b></div></div>';
+body.innerHTML=h;
+bind(body,"data-inc",function(id){setQty(id,cart[id]+1)});
+bind(body,"data-dec",function(id){setQty(id,cart[id]-1)});
+bind(body,"data-rm",function(id){setQty(id,0)});
+var radios=body.querySelectorAll('input[name="ship"]');
+for(var i=0;i<radios.length;i++)radios[i].addEventListener("change",function(){shipId=this.value;keepFields();renderSheet()});
+var _sf=$("fShot");if(_sf)_sf.addEventListener("change",function(){var n=$("shotName");n.textContent=this.files[0]?("✓ "+this.files[0].name):""});
+$("copyWal").addEventListener("click",function(){var b=this;function ok(){b.textContent="اتنسخ ✓";setTimeout(function(){b.textContent="نسخ الرقم"},1500)}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(WALLET).then(ok,function(){})}else{var t=document.createElement("input");t.value=WALLET;document.body.appendChild(t);t.select();try{document.execCommand("copy");ok()}catch(e){}document.body.removeChild(t)}});
+}
+function esc(s){return (s||"").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;")}
+function fNameVal(){var e=$("fName");return e?e.value:(window._fn||"")}
+function fAddrVal(){var e=$("fAddr");return e?e.value:(window._fa||"")}
+function fPhoneVal(){var e=$("fPhone");return e?e.value:(window._fp||"")}
+function fSenderVal(){var e=$("fSender");return e?e.value:(window._fs||"")}
+function keepFields(){window._fn=fNameVal();window._fa=fAddrVal();window._fp=fPhoneVal();window._fs=fSenderVal();var c=$("fPaid");if(c)window._fc=c.checked}
+function dig(s){return (s||"").replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d)}).replace(/[^0-9]/g,"")}
+function showErr(t){var e=$("err");e.textContent=t;e.classList.add("show")}
+function bind(root,attr,fn){
+var els=root.querySelectorAll("["+attr+"]");
+for(var i=0;i<els.length;i++)(function(el){el.addEventListener("click",function(){fn(el.getAttribute(attr))})})(els[i]);
+}
+
+function openSheet(){$("backdrop").classList.add("open");$("sheet").classList.add("open");document.body.style.overflow="hidden"}
+function closeSheet(){keepFields();if(window._done&&!count()){window._done=null;renderSheet()}$("backdrop").classList.remove("open");$("sheet").classList.remove("open");document.body.style.overflow=""}
+
+function shotCompress(file,cb){
+var fr=new FileReader();
+fr.onerror=function(){cb(null)};
+fr.onload=function(){var im=new Image();im.onerror=function(){cb(null)};
+im.onload=function(){var w=im.width,hh=im.height,m=1280,r=Math.min(1,m/Math.max(w,hh));
+var c=document.createElement("canvas");c.width=Math.round(w*r);c.height=Math.round(hh*r);
+c.getContext("2d").drawImage(im,0,0,c.width,c.height);cb(c.toDataURL("image/jpeg",0.7))};
+im.src=fr.result};
+fr.readAsDataURL(file)}
+function waLink(lines){return "https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(lines.join("\n"))}
+function checkout(){
+keepFields();
+$("err").classList.remove("show");
+var ph=dig(fPhoneVal()),sn=dig(fSenderVal()),okp=/^01[0125][0-9]{8}$/;
+if(!fNameVal().trim()||!fAddrVal().trim()){showErr("اكتب الاسم والعنوان الأول");return}
+if(!okp.test(ph)){showErr("اكتب رقم موبايلك صح (11 رقم)");return}
+if(!okp.test(sn)){showErr("اكتب الرقم اللي حولت منه (11 رقم)");return}
+var fileEl=$("fShot"),file=fileEl&&fileEl.files&&fileEl.files[0];
+if(ORDER_API&&!file){showErr("ارفع سكرين التحويل الأول");return}
+if(!window._fc){showErr("حوّل مصاريف الشحن الأول وأكد إنك حولت");return}
+var lines=["أهلاً، عايز أطلب من MRK:"],items=[];
+for(var k in cart){var p=prod(k);if(p&&!p.soon){lines.push("• "+p.name+" ×"+cart[k]+" = "+fmt(p.price*cart[k])+" جنيه");items.push(p.name+" ×"+cart[k]+" = "+p.price*cart[k])}}
+var sh=ship();
+lines.push("الشحن: "+sh.label+" = "+sh.price+" جنيه (مدفوع مقدم على محفظة "+WALLET+")");
+lines.push("الرقم اللي حولت منه: "+sn);
+lines.push("الإجمالي: "+fmt(subtotal()+sh.price)+" جنيه");
+lines.push("الاسم: "+fNameVal().trim());
+lines.push("الموبايل: "+ph);
+lines.push("العنوان: "+fAddrVal().trim());
+var btn=$("checkout");
+if(!ORDER_API){lines.push("هبعت سكرين التحويل هنا في الشات.");window.location.href=waLink(lines);return}
+if(btn.disabled)return;
+btn.disabled=true;var oldTxt=btn.textContent;btn.textContent="جاري إرسال الطلب...";
+function fallback(){btn.disabled=false;btn.textContent=oldTxt;lines.push("هبعت سكرين التحويل هنا في الشات.");window.location.href=waLink(lines)}
+shotCompress(file,function(data){
+if(!data){fallback();return}
+var wf=$("fWeb");
+var payload={name:fNameVal().trim(),phone:ph,addr:fAddrVal().trim(),sender:sn,items:items.join(" | "),subtotal:subtotal(),fee:sh.price,ship:sh.label,shot:data,website:wf?wf.value:""};
+var done=false,tm=setTimeout(function(){if(!done){done=true;fallback()}},40000);
+fetch(ORDER_API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)})
+.then(function(r){return r.json()})
+.then(function(j){if(done)return;done=true;clearTimeout(tm);
+if(j&&j.ok){btn.disabled=false;btn.textContent=oldTxt;cart={};save();window._fn=window._fa=window._fp=window._fs="";window._fc=false;window._done=j.id;renderBar();renderSheet()}
+else fallback()})
+.catch(function(){if(done)return;done=true;clearTimeout(tm);fallback()});
+});
+}
+
+$("barBtn").addEventListener("click",openSheet);
+$("closeSheet").addEventListener("click",closeSheet);
+$("backdrop").addEventListener("click",closeSheet);
+$("checkout").addEventListener("click",checkout);
+
+function trOpen(){$("trBackdrop").classList.add("open");$("trSheet").classList.add("open");document.body.style.overflow="hidden"}
+function trClose(){$("trBackdrop").classList.remove("open");$("trSheet").classList.remove("open");document.body.style.overflow=""}
+var trTries=0,trLockUntil=0;
+function trSearch(){
+var now=Date.now();
+if(now<trLockUntil){$("trRes").innerHTML='<span class="err2">محاولات كتير، جرب تاني بعد شوية.</span>';return}
+var id=($("trId").value||"").trim().toUpperCase().replace(/\s+/g,"");
+var ph=dig($("trPhone").value||"");
+if(!/^MRK-\d{1,6}$/.test(id)){$("trRes").innerHTML='<span class="err2">اكتب رقم الطلب صح (مثال: MRK-1001)</span>';return}
+if(!/^01[0125][0-9]{8}$/.test(ph)){$("trRes").innerHTML='<span class="err2">اكتب رقم الموبايل صح (11 رقم)</span>';return}
+$("trRes").innerHTML='بنبحث...';
+var btn=$("trGo");btn.disabled=true;
+fetch(ORDER_API+"?action=status&id="+encodeURIComponent(id)+"&phone="+encodeURIComponent(ph))
+.then(function(r){return r.json()})
+.then(function(j){btn.disabled=false;
+if(j&&j.ok&&j.found){
+var h='حالة طلبك:<br><span class="st">'+esc(j.status)+'</span>';
+if(j.post){h+='<br>شحنتك مع البريد المصري، تقدر تتابعها من <a href="https://egyptpost.gov.eg/ar-eg/home/eservices/track-and-trace/" target="_blank" rel="noopener">موقع البريد - تتبع الشحنات</a> بكود التتبع اللي وصلك مننا.'}
+$("trRes").innerHTML=h}
+else if(j&&j.error==="rate"){trLockUntil=Date.now()+600000;$("trRes").innerHTML='<span class="err2">محاولات كتير، جرب تاني بعد شوية.</span>'}
+else{trTries++;if(trTries>=6){trLockUntil=Date.now()+600000}$("trRes").innerHTML='<span class="err2">مش لاقين طلب بالبيانات دي.<br>اتأكد من رقم الطلب ورقم الموبايل، أو كلمنا على واتساب.</span>'}})
+.catch(function(){btn.disabled=false;$("trRes").innerHTML='<span class="err2">حصلت مشكلة في الاتصال، جرب تاني.</span>'});
+}
+$("trackBtn").addEventListener("click",trOpen);
+$("trClose").addEventListener("click",trClose);
+$("trBackdrop").addEventListener("click",trClose);
+$("trGo").addEventListener("click",trSearch);
+
+renderTabs();renderProducts();renderBar();renderSheet();
+
+/* demo states for screenshots only: ?demo=cart&theme=light */
+var q=location.search;
+var mt=q.match(/theme=(dark|black|light)/);if(mt)applyTheme(mt[1]);
+if(q.indexOf("demo=cart")>-1){cart={"viva-4g":2};save();renderBar();renderSheet();openSheet()}
+if(q.indexOf("demo=bar")>-1){cart={"viva-4g":1};save();renderBar();renderSheet()}
+</script>
+</body>
+</html>
