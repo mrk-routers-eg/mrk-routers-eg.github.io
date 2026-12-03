@@ -203,7 +203,7 @@ ul.feats li::before{content:"✓";color:var(--wa);font-weight:800;flex:none}
 <ol class="steps">
 <li>اختار الأجهزة وأضفها للسلة</li>
 <li>افتح السلة، حدد طريقة الشحن واكتب اسمك وعنوانك</li>
-<li>دوس «إتمام الطلب» — واتساب هيتفتح برسالة جاهزة، ابعتها وهنأكد معاك</li>
+<li>ارفع سكرين تحويل مصاريف الشحن ودوس «إتمام الطلب»، هيظهرلك رقم طلبك. احفظه أو انسخه، وتابع طلبك من «تتبع طلبك» فوق</li>
 </ol>
 </div>
 
@@ -430,7 +430,7 @@ h+='</div><div class="fields"><h4>بياناتك للتوصيل</h4>'
 +'<input id="fPhone" type="tel" inputmode="numeric" placeholder="رقم موبايلك" value="'+esc(fPhoneVal())+'"></div>';
 var st=subtotal(),sh=ship();
 h+='<div class="pay"><h4>مصاريف الشحن مقدم</h4>'
-+'<p>حوّل <b>'+sh.price+' جنيه</b> مصاريف الشحن ('+sh.label+') على المحفظة دي، وبعدها ابعت سكرين التحويل على واتساب مع الطلب:</p>'
++'<p>حوّل <b>'+sh.price+' جنيه</b> مصاريف الشحن ('+sh.label+') على المحفظة دي، وبعدها ارفع سكرين التحويل هنا على الموقع واكتب الرقم اللي حولت منه:</p>'
 +'<div class="wal"><b id="walNum">'+WALLET+'</b><button type="button" id="copyWal">نسخ الرقم</button></div>'
 +'<input id="fSender" type="tel" inputmode="numeric" placeholder="الرقم اللي حولت منه" value="'+esc(fSenderVal())+'">'
 +(ORDER_API?'<label class="shot">ارفع سكرين التحويل<input id="fShot" type="file" accept="image/*"></label><div id="shotName" class="shotname"></div><input id="fWeb" type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;height:0;width:0">':'')+'<label class="chk"><input type="checkbox" id="fPaid"'+(window._fc?" checked":"")+'> حولت مصاريف الشحن'+(ORDER_API?' ورفعت السكرين':' وهبعت سكرين التحويل على واتساب')+'</label></div>';
