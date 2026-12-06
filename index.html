@@ -263,7 +263,7 @@ ul.feats li::before{content:"✓";color:var(--wa);font-weight:800;flex:none}
 
 <script>
 /* ========== منتجات MRK — إضافة منتج جديد = سطر واحد هنا ==========
-   cat: متنقل / هوائي / أرضي — price بالجنيه — img اسم ملف الصورة
+   cat: متنقل / هوائي / أرضي / فلاشات ودونجل — price بالجنيه — img اسم ملف الصورة
    منتج لسه جاهز؟ خلّيه soon:true من غير price ولا img وهيظهر كمكان محجوز */
 var PRODUCTS=[
 {id:"viva-4g",cat:"متنقل",name:"Huawei E5577Cs (Viva)",price:1000,stock:6,img:"viva.jpg",
@@ -291,6 +291,12 @@ specs:["فور جي LTE Cat4: تحميل لحد 150 ميجا ورفع 50 ميج�
 {id:"zte-mf910",cat:"متنقل",name:"ZTE MF910",price:900,stock:1,img:"32-zte-mf910.jpg?v=1",specs:["فور جي LTE Cat4: 150 ميجا تحميل / 50 رفع", "واي فاي مزدوج 2.4 و5 جيجاهرتز", "بطارية 2300 مللي أمبير", "مخرجين أنتينا خارجية TS-9", "شريحة عادية"],fit:"فور جي سريع بأنتينات خارجية وبطارية كبيرة",feats:["استيراد بحالة ممتازة","مفتوح لجميع الشركات","فورجي"]},
 {id:"zte-mf79u",cat:"متنقل",title:"ZTE MF79U (دونجل اتصالات)",name:"ZTE MF79U اتصالات - بدون شاحن",price:400,stock:1,img:"36-zte-mf79u.jpg?v=1",imgs:["36-zte-mf79u.jpg?v=1","37-zte-mf79u-adapter.jpg?v=2"],alt:{id:"zte-mf79u-ch",label:"مع الشاحن",price:500},specs:["فور جي LTE Cat4: تحميل لحد 150 ميجا ورفع 50 ميجا","واي فاي 2.4 جيجاهرتز 802.11b/g/n","لحد 10 أجهزة واي فاي","من غير بطارية: بيشتغل من أي منفذ USB (لابتوب، شاحن موبايل، باور بانك، أو العربية)","منفذ USB-A + مكان كارت microSD + مخرجين أنتينا خارجية TS-9","شريحة مايكرو SIM","لمبتين LED (فور جي وواي فاي)"],fit:"اللي عايز نت في العربية أو على اللابتوب، أو راوتر صغير يوصله في أي شاحن، والأنتينا الخارجية للأماكن ضعيفة الشبكة",feats:["استيراد بحالة ممتازة","دونجل USB بيطلع واي فاي","شغال على اتصالات فقط"]},
 {id:"zte-mf79u-ch",cat:"متنقل",hide:true,name:"ZTE MF79U اتصالات - مع الشاحن",price:500,img:"36-zte-mf79u.jpg?v=1",feats:[]},
+{id:"vodafone-k3770",cat:"فلاشات ودونجل",name:"Vodafone K3770 (3G)",price:200,stock:1,img:"39-vodafone-k3770.jpg?v=1",badges:["USB","SIM"],specs:["ثري جي HSPA: تحميل لحد 7.2 ميجا ورفع 2.0 ميجا","تصنيع هواوي (Huawei) لفودافون","فلاشة USB من غير بطارية ولا شاحن: بتشتغل على اللابتوب أو أي منفذ USB","بتاخد شريحة SIM"],fit:"اللي عايز أرخص طريقة تخلي اللابتوب أو الكمبيوتر يشتغل على نت الموبايل",feats:["مستعمل","كامل بغطاء USB","ثري جي","شغال على فودافون فقط"]},
+{id:"zte-mf667",cat:"فلاشات ودونجل",name:"ZTE MF667 (3G - أورنج)",price:200,stock:1,img:"40-zte-mf667.jpg?v=1",badges:["USB","SIM"],specs:["ثري جي HSPA+: تحميل لحد 21.6 ميجا ورفع 5.76","تصنيع ZTE","فلاشة USB من غير بطارية ولا شاحن: بتشتغل على اللابتوب أو أي منفذ USB","بتاخد شريحة SIM"],fit:"من أسرع الموديلات في الدفعة على الثري جي، للاستخدام اليومي على اللابتوب",feats:["مستعمل","كامل بغطاء USB","ثري جي","شغال على أورنج فقط"]},
+{id:"vodafone-k4201z",cat:"فلاشات ودونجل",name:"Vodafone K4201-Z (3G)",price:150,stock:1,img:"41-vodafone-k4201z.jpg?v=1",badges:["USB","SIM"],specs:["ثري جي HSPA+: تحميل لحد 21.6 ميجا ورفع 5.76","تصنيع ZTE لفودافون","فلاشة USB من غير بطارية ولا شاحن: بتشتغل على اللابتوب أو أي منفذ USB","بتاخد شريحة SIM"],fit:"استخدام خفيف على اللابتوب أو الكمبيوتر بسعر صغير",feats:["مستعمل","بدون غطاء USB (علشان كده سعره أقل)","ثري جي","شغال على فودافون فقط"]},
+{id:"vodafone-k3565",cat:"فلاشات ودونجل",name:"Vodafone K3565 Rev 2 (3G)",price:150,stock:1,img:"42-vodafone-k3565.jpg?v=1",badges:["USB","SIM"],specs:["ثري جي HSDPA: تحميل لحد 3.6 ميجا","تصنيع هواوي (Huawei) لفودافون","فلاشة USB من غير بطارية ولا شاحن: بتشتغل على اللابتوب أو أي منفذ USB","بتاخد شريحة SIM"],fit:"تصفح وواتساب على الكمبيوتر من غير ما تدفع كتير",feats:["مستعمل","بدون غطاء USB (علشان كده سعره أقل)","ثري جي","شغال على فودافون فقط"]},
+{id:"zte-mf190s",cat:"فلاشات ودونجل",name:"ZTE MF190S (3G)",price:150,stock:2,img:"43-zte-mf190s.jpg?v=1",badges:["USB","SIM"],specs:["ثري جي HSUPA: تحميل لحد 7.2 ميجا ورفع 5.76","تصنيع ZTE","فلاشة USB من غير بطارية ولا شاحن: بتشتغل على اللابتوب أو أي منفذ USB","بتاخد شريحة SIM"],fit:"فلاشة ثري جي بسعر صغير للاستخدام العادي",feats:["مستعمل","بدون غطاء USB (علشان كده سعره أقل)","ثري جي","شغال على اتصالات فقط"]},
+{id:"zte-mf180",cat:"فلاشات ودونجل",name:"ZTE MF180 (3G)",price:150,stock:1,img:"44-zte-mf180.jpg?v=1",badges:["USB","SIM"],specs:["ثري جي HSDPA: تحميل لحد 7.2 ميجا","تصنيع ZTE","فلاشة USB من غير بطارية ولا شاحن: بتشتغل على اللابتوب أو أي منفذ USB","بتاخد شريحة SIM"],fit:"استخدام خفيف على الكمبيوتر بسعر صغير",feats:["مستعمل","بدون غطاء USB (علشان كده سعره أقل)","ثري جي","شغال على اتصالات فقط"]},
 {id:"soon-hawaei",cat:"هوائي",name:"راوترات هوائية",soon:true,note:"الموديلات والأسعار هتتاح قريبا"},
 {id:"soon-ardi",cat:"أرضي",name:"راوترات أرضية",soon:true,note:"الموديلات والأسعار هتتاح قريبا"}
 ];
@@ -301,7 +307,7 @@ var SHIPPING=[
 var WA_NUMBER="201141755917";
 var WALLET="01015397247";
 var ORDER_API="https://script.google.com/macros/s/AKfycbzc1mk4RL05AVEIY3fGBKUKgufYNfMQThA0VqskexiT1K5rqersJMIyQ8FxLun4ssKubQ/exec";
-var CATS=["الكل","متنقل","هوائي","أرضي"];
+var CATS=["الكل","متنقل","هوائي","أرضي","فلاشات ودونجل"];
 /* ================================================================ */
 
 var THEMES=["dark","black","light"];
@@ -342,11 +348,12 @@ var h="";
 CATS.forEach(function(c){h+='<button class="tab'+(c===activeCat?" on":"")+'" type="button" data-cat="'+c+'">'+c+'</button>'});
 $("tabs").innerHTML=h;
 var b=$("tabs").querySelectorAll("[data-cat]");
-for(var i=0;i<b.length;i++)b[i].addEventListener("click",function(){activeCat=this.getAttribute("data-cat");renderTabs();renderProducts()});
+for(var i=0;i<b.length;i++)b[i].addEventListener("click",function(){activeCat=this.getAttribute("data-cat");renderTabs();renderProducts();var on=$("tabs").querySelector(".tab.on");if(on&&on.scrollIntoView)on.scrollIntoView({block:"nearest",inline:"nearest"})});
 }
 
 function SP(p){return p.specs?'<details class="specs"><summary>المواصفات ومناسب لـ إيه</summary><ul>'+p.specs.map(function(f){return "<li>"+f+"</li>"}).join("")+'</ul><p class="fit"><b>مناسب لـ:</b> '+p.fit+'</p></details>':""}
 var BADGES='<div class="badges"><span class="badge">Wi-Fi</span><span class="badge">SIM</span></div>';
+function bdg(p){var l=p.badges||["Wi-Fi","SIM"];return '<div class="badges">'+l.map(function(b){return '<span class="badge">'+b+'</span>'}).join("")+'</div>'}
 var searchQ="";
 function nrm(t){return (t||"").toLowerCase().replace(/[\u0660-\u0669]/g,function(d){return "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669".indexOf(d)}).replace(/[^a-z0-9\u0621-\u064a]/g,"")}
 function pmatch(p,q){if(!q)return true;var a=nrm(p.name),b=nrm(p.title||""),i=nrm(p.id);return a.indexOf(q)>-1||b.indexOf(q)>-1||i.indexOf(q)>-1||(a.length>5&&q.indexOf(a)>-1)||(b.length>5&&q.indexOf(b)>-1)}
@@ -362,14 +369,14 @@ return;
 var ph=p.img?'<div class="ph"><img src="'+p.img+'" alt="'+p.name+'" loading="lazy">'+(p.imgs&&p.imgs.length>1?'<div class="thumbs">'+p.imgs.map(function(u,i){return '<button type="button" class="th'+(i?'':' on')+'" data-src="'+u+'"><img src="'+u+'" alt=""></button>'}).join("")+'</div>':'')+'</div>':'<div class="ph nophoto"><span class="lbl">الصورة قريبا</span></div>';
 if(p.noprice){
 var q=(typeof p.stock==="number")?'<p class="stock">المتاح: '+p.stock+' قطعة</p>':(p.soldout?'<p class="stock">نفذت</p>':'');
-h+='<div class="card">'+ph+'<div class="body"><h3>'+p.name+'</h3>'+BADGES+q+'<div class="price"><small>قريبا</small></div>'
+h+='<div class="card">'+ph+'<div class="body"><h3>'+p.name+'</h3>'+bdg(p)+q+'<div class="price"><small>قريبا</small></div>'
 +'<ul class="feats">'+p.feats.map(function(f){return "<li>"+f+"</li>"}).join("")+'</ul>'+SP(p)
 +'<p>السعر هيتوفر قريبا</p>'
 +'</div></div>';
 return;
 }
 h+='<div class="card">'+ph
-+'<div class="body"><h3>'+(p.title||p.name)+'</h3>'+BADGES
++'<div class="body"><h3>'+(p.title||p.name)+'</h3>'+bdg(p)
 +'<div class="price">'+(p.alt?'<small>من </small>':'')+fmt(p.price)+' <small>جنيه</small></div>'
 +((typeof p.stock==="number")?'<p class="stock">المتاح: '+p.stock+' قطعة</p>':(p.soldout?'<p class="stock">نفذت</p>':''))
 +'<ul class="feats">'+p.feats.map(function(f){return "<li>"+f+"</li>"}).join("")+'</ul>'+SP(p)
