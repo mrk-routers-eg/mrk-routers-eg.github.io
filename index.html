@@ -78,6 +78,7 @@ ul.feats li::before{content:"✓";color:var(--wa);font-weight:800;flex:none}
 .btn:active{transform:scale(.97)}
 .add{background:var(--cyan);color:var(--cyan-ink)}
 .add.added{background:var(--wa);color:var(--wa-dark)}
+.add.off{background:var(--field);color:var(--dim);border:1px solid var(--line);cursor:not-allowed}
 .wa{background:var(--wa);color:var(--wa-dark)}
 .ghost{background:transparent;border:1px solid var(--wa);color:var(--ghost)}
 .card .ph.nophoto{aspect-ratio:2.4/1;display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(135deg,var(--ph1),var(--ph1) 14px,var(--ph2) 14px,var(--ph2) 28px)}
@@ -332,6 +333,7 @@ applyTheme(theme);
 
 var cart={};
 try{cart=JSON.parse(localStorage.getItem("mrk_cart")||"{}")}catch(e){cart={}}
+for(var _k in cart){var _pp=prod(_k);if(_pp&&_pp.soldout)delete cart[_k]}
 var shipId="office";
 var activeCat="الكل";
 var $=function(id){return document.getElementById(id)};
@@ -340,7 +342,7 @@ function fmt(n){return n.toLocaleString("en-US").replace(/,/g,"")}
 function save(){try{localStorage.setItem("mrk_cart",JSON.stringify(cart))}catch(e){}}
 function prod(id){for(var i=0;i<PRODUCTS.length;i++)if(PRODUCTS[i].id===id)return PRODUCTS[i];return null}
 function count(){var n=0;for(var k in cart)n+=cart[k];return n}
-function subtotal(){var s=0;for(var k in cart){var p=prod(k);if(p&&!p.soon&&!p.noprice)s+=p.price*cart[k]}return s}
+function subtotal(){var s=0;for(var k in cart){var p=prod(k);if(p&&!p.soon&&!p.noprice&&!p.soldout)s+=p.price*cart[k]}return s}
 function ship(){for(var i=0;i<SHIPPING.length;i++)if(SHIPPING[i].id===shipId)return SHIPPING[i];return SHIPPING[0]}
 
 function renderTabs(){
@@ -380,7 +382,7 @@ h+='<div class="card">'+ph
 +'<div class="price">'+(p.alt?'<small>من </small>':'')+fmt(p.price)+' <small>جنيه</small></div>'
 +((typeof p.stock==="number")?'<p class="stock">المتاح: '+p.stock+' قطعة</p>':(p.soldout?'<p class="stock">نفذت</p>':''))
 +'<ul class="feats">'+p.feats.map(function(f){return "<li>"+f+"</li>"}).join("")+'</ul>'+SP(p)
-+(p.alt?'<button class="btn add" type="button" data-add="'+p.id+'">أضف بدون شاحن ('+fmt(p.price)+')</button><button class="btn add alt" type="button" data-add="'+p.alt.id+'">أضف '+p.alt.label+' ('+fmt(p.alt.price)+')</button>':'<button class="btn add" type="button" data-add="'+p.id+'">أضف للسلة</button>')
++(p.soldout?'<button class="btn add off" type="button" disabled>نفذت</button>':(p.alt?'<button class="btn add" type="button" data-add="'+p.id+'">أضف بدون شاحن ('+fmt(p.price)+')</button><button class="btn add alt" type="button" data-add="'+p.alt.id+'">أضف '+p.alt.label+' ('+fmt(p.alt.price)+')</button>':'<button class="btn add" type="button" data-add="'+p.id+'">أضف للسلة</button>'))
 +'</div></div>';
 });
 if(!h)h=sq?'<p class="empty">مفيش موديل بالاسم ده. جرب جزء من الاسم (مثال: 932C) أو كلمنا على واتساب.</p>':'<p class="empty">مفيش منتجات في القسم ده لسه</p>';
@@ -392,6 +394,7 @@ for(var i=0;i<btns.length;i++)btns[i].addEventListener("click",function(){add(th
 }
 
 function add(id,btn){
+var _p=prod(id);if(_p&&_p.soldout)return;
 cart[id]=(cart[id]||0)+1;save();renderBar();renderSheet();
 if(btn){var t=btn.textContent;btn.classList.add("added");btn.textContent="في السلة ✓";setTimeout(function(){btn.classList.remove("added");btn.textContent=t},1200)}
 var b=$("bar");b.classList.remove("bump");void b.offsetWidth;b.classList.add("bump");
@@ -423,7 +426,7 @@ return;
 $("checkout").style.display="";
 var h="";
 for(var k in cart){
-var p=prod(k);if(!p||p.soon)continue;
+var p=prod(k);if(!p||p.soon||p.soldout)continue;
 h+='<div class="ci"><img src="'+p.img+'" alt="">'
 +'<div class="nm"><b>'+p.name+'</b><span>'+fmt(p.price*cart[k])+' جنيه</span><br>'
 +'<button class="rm" type="button" data-rm="'+k+'">حذف</button></div>'
@@ -495,7 +498,7 @@ var fileEl=$("fShot"),file=fileEl&&fileEl.files&&fileEl.files[0];
 if(ORDER_API&&!file){showErr("ارفع سكرين التحويل الأول");return}
 if(!window._fc){showErr("حوّل مصاريف الشحن الأول وأكد إنك حولت");return}
 var lines=["أهلاً، عايز أطلب من MRK:"],items=[];
-for(var k in cart){var p=prod(k);if(p&&!p.soon){lines.push("• "+p.name+" ×"+cart[k]+" = "+fmt(p.price*cart[k])+" جنيه");items.push(p.name+" ×"+cart[k]+" = "+p.price*cart[k])}}
+for(var k in cart){var p=prod(k);if(p&&!p.soon&&!p.soldout){lines.push("• "+p.name+" ×"+cart[k]+" = "+fmt(p.price*cart[k])+" جنيه");items.push(p.name+" ×"+cart[k]+" = "+p.price*cart[k])}}
 var sh=ship();
 lines.push("الشحن: "+sh.label+" = "+sh.price+" جنيه (مدفوع مقدم على محفظة "+WALLET+")");
 lines.push("الرقم اللي حولت منه: "+sn);
