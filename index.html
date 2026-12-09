@@ -79,6 +79,13 @@ ul.feats li::before{content:"✓";color:var(--wa);font-weight:800;flex:none}
 .add{background:var(--cyan);color:var(--cyan-ink)}
 .add.added{background:var(--wa);color:var(--wa-dark)}
 .add.off{background:var(--field);color:var(--dim);border:1px solid var(--line);cursor:not-allowed}
+.interest{background:transparent;border:1px solid var(--cyan);color:var(--cyan)}
+.fship{background:var(--field);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0 0;font-size:14.5px;color:var(--dim)}
+.fship b{color:var(--cyan)}
+.fship.win{border-color:var(--wa);color:var(--feat)}
+.fship.win b{color:var(--wa)}
+.pay.free p{margin:6px 0 0}
+.free-tag{color:var(--wa);font-weight:900}
 .wa{background:var(--wa);color:var(--wa-dark)}
 .ghost{background:transparent;border:1px solid var(--wa);color:var(--ghost)}
 .card .ph.nophoto{aspect-ratio:2.4/1;display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(135deg,var(--ph1),var(--ph1) 14px,var(--ph2) 14px,var(--ph2) 28px)}
@@ -305,6 +312,8 @@ var SHIPPING=[
 {id:"office",label:"بالبريد لمكتب البريد",price:75},
 {id:"door",label:"بالبريد لحد الباب",price:125}
 ];
+var FREE_SHIP_MIN=3000;
+var DEPOSIT=100; /* جدية استلام على الأوردرات فوق 3000، بتتخصم من الإجمالي */
 var WA_NUMBER="201141755917";
 var WALLET="01015397247";
 var ORDER_API="https://script.google.com/macros/s/AKfycbzc1mk4RL05AVEIY3fGBKUKgufYNfMQThA0VqskexiT1K5rqersJMIyQ8FxLun4ssKubQ/exec";
@@ -333,7 +342,7 @@ applyTheme(theme);
 
 var cart={};
 try{cart=JSON.parse(localStorage.getItem("mrk_cart")||"{}")}catch(e){cart={}}
-for(var _k in cart){var _pp=prod(_k);if(_pp&&_pp.soldout)delete cart[_k]}
+for(var _k in cart){var _pp=prod(_k);if(isSoldOut(_pp))delete cart[_k]}
 var shipId="office";
 var activeCat="الكل";
 var $=function(id){return document.getElementById(id)};
@@ -342,8 +351,13 @@ function fmt(n){return n.toLocaleString("en-US").replace(/,/g,"")}
 function save(){try{localStorage.setItem("mrk_cart",JSON.stringify(cart))}catch(e){}}
 function prod(id){for(var i=0;i<PRODUCTS.length;i++)if(PRODUCTS[i].id===id)return PRODUCTS[i];return null}
 function count(){var n=0;for(var k in cart)n+=cart[k];return n}
-function subtotal(){var s=0;for(var k in cart){var p=prod(k);if(p&&!p.soon&&!p.noprice&&!p.soldout)s+=p.price*cart[k]}return s}
+function subtotal(){var s=0;for(var k in cart){var p=prod(k);if(p&&!p.soon&&!p.noprice&&!isSoldOut(p))s+=p.price*cart[k]}return s}
 function ship(){for(var i=0;i<SHIPPING.length;i++)if(SHIPPING[i].id===shipId)return SHIPPING[i];return SHIPPING[0]}
+function freeShip(){return subtotal()>=FREE_SHIP_MIN}
+function shipFee(){return freeShip()?0:ship().price}
+function toFree(){return Math.max(0,FREE_SHIP_MIN-subtotal())}
+function isSoldOut(p){return !!(p&&(p.soldout||p.stock===0))}
+function interestLink(p){return "https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent("أهلاً MRK، عايز أسجّل اهتمامي بموديل "+p.name+" لما يتوفر. ممكن تبعتولي أول ما يجي؟")}
 
 function renderTabs(){
 var h="";
@@ -382,7 +396,7 @@ h+='<div class="card">'+ph
 +'<div class="price">'+(p.alt?'<small>من </small>':'')+fmt(p.price)+' <small>جنيه</small></div>'
 +((typeof p.stock==="number")?'<p class="stock">المتاح: '+p.stock+' قطعة</p>':(p.soldout?'<p class="stock">نفذت</p>':''))
 +'<ul class="feats">'+p.feats.map(function(f){return "<li>"+f+"</li>"}).join("")+'</ul>'+SP(p)
-+(p.soldout?'<button class="btn add off" type="button" disabled>نفذت</button>':(p.alt?'<button class="btn add" type="button" data-add="'+p.id+'">أضف بدون شاحن ('+fmt(p.price)+')</button><button class="btn add alt" type="button" data-add="'+p.alt.id+'">أضف '+p.alt.label+' ('+fmt(p.alt.price)+')</button>':'<button class="btn add" type="button" data-add="'+p.id+'">أضف للسلة</button>'))
++(isSoldOut(p)?'<a class="btn interest" href="'+interestLink(p)+'" target="_blank" rel="noopener">سجّل اهتمامك</a>':(p.alt?'<button class="btn add" type="button" data-add="'+p.id+'">أضف بدون شاحن ('+fmt(p.price)+')</button><button class="btn add alt" type="button" data-add="'+p.alt.id+'">أضف '+p.alt.label+' ('+fmt(p.alt.price)+')</button>':'<button class="btn add" type="button" data-add="'+p.id+'">أضف للسلة</button>'))
 +'</div></div>';
 });
 if(!h)h=sq?'<p class="empty">مفيش موديل بالاسم ده. جرب جزء من الاسم (مثال: 932C) أو كلمنا على واتساب.</p>':'<p class="empty">مفيش منتجات في القسم ده لسه</p>';
@@ -394,7 +408,7 @@ for(var i=0;i<btns.length;i++)btns[i].addEventListener("click",function(){add(th
 }
 
 function add(id,btn){
-var _p=prod(id);if(_p&&_p.soldout)return;
+var _p=prod(id);if(isSoldOut(_p))return;
 cart[id]=(cart[id]||0)+1;save();renderBar();renderSheet();
 if(btn){var t=btn.textContent;btn.classList.add("added");btn.textContent="في السلة ✓";setTimeout(function(){btn.classList.remove("added");btn.textContent=t},1200)}
 var b=$("bar");b.classList.remove("bump");void b.offsetWidth;b.classList.add("bump");
@@ -416,7 +430,8 @@ $("barTotal").textContent=fmt(subtotal())+" جنيه";
 function renderSheet(){
 var body=$("sheetBody"),n=count();
 if(n)window._done=null;
-var ft=document.querySelector(".sh-foot .note");if(ft)ft.style.display=window._done?"none":"";
+var ft=document.querySelector(".sh-foot .note");
+if(ft){ft.style.display=window._done?"none":"";ft.textContent=freeShip()?"الطلب بيتسجل هنا على الموقع، والشحن مجاني — هنتواصل معاك على واتساب بعد ما نتأكد من جدية الاستلام":"الطلب بيتسجل هنا على الموقع، وهنتواصل معاك على واتساب بعد ما نتأكد من التحويل"}
 if(!n&&window._done){body.innerHTML='<div class="okbox"><div class="okic">✓</div><h3>طلبك اتسجل</h3><p>رقم طلبك:</p><div class="ordno" id="ordNo">'+esc(window._done)+'</div><button type="button" class="btn ghost" id="ordCopy">نسخ رقم الطلب</button><p style="font-size:13px">ابعته لينا على واتساب أو اكتبه في «تتبع طلبك»</p><p>هنتواصل معاك على واتساب بعد ما نتأكد من التحويل، ونبلغك أول ما الطلب يتشحن.</p><p>الشحن في خلال يومين لأربع أيام عمل، ماعدا الجمعة والسبت إجازة.</p><p>احفظ رقم الطلب، وتقدر تتابع حالته في أي وقت من أيقونة البحث اللي فوق.</p><button type="button" class="btn" id="okClose">تمام</button></div>';$("checkout").style.display="none";$("okClose").addEventListener("click",closeSheet);var oc=$("ordCopy");if(oc)oc.addEventListener("click",function(){var t=$("ordNo").textContent;function ok(){oc.textContent="اتنسخ ✓"}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){oc.textContent=t})}else{oc.textContent=t}});return}
 if(!n){
 body.innerHTML='<p class="empty">السلة فاضية — اختار جهاز وأضفه الأول</p>';
@@ -426,7 +441,7 @@ return;
 $("checkout").style.display="";
 var h="";
 for(var k in cart){
-var p=prod(k);if(!p||p.soon||p.soldout)continue;
+var p=prod(k);if(!p||p.soon||isSoldOut(p))continue;
 h+='<div class="ci"><img src="'+p.img+'" alt="">'
 +'<div class="nm"><b>'+p.name+'</b><span>'+fmt(p.price*cart[k])+' جنيه</span><br>'
 +'<button class="rm" type="button" data-rm="'+k+'">حذف</button></div>'
@@ -434,23 +449,36 @@ h+='<div class="ci"><img src="'+p.img+'" alt="">'
 +'</div>';
 }
 h+='<div class="ship"><h4>طريقة الشحن</h4>';
+h+=freeShip()
+?'<div class="fship win">الشحن <b>مجاني</b> — إجمالي منتجاتك '+fmt(subtotal())+' جنيه (فوق '+fmt(FREE_SHIP_MIN)+' جنيه)، وجدية استلام <b>'+fmt(DEPOSIT)+' جنيه — غير مستردة (بتغطي مصاريف الشحن)</b> وبتتخصم من الإجمالي.</div>'
+:'<div class="fship">فاضل <b>'+fmt(toFree())+' جنيه</b> وتحصل على شحن مجاني (لما إجمالي منتجاتك يوصل '+fmt(FREE_SHIP_MIN)+' جنيه).</div>';
 SHIPPING.forEach(function(s){
-h+='<label class="'+(s.id===shipId?"sel":"")+'"><span class="r"><input type="radio" name="ship" value="'+s.id+'"'+(s.id===shipId?" checked":"")+'> '+s.label+'</span><b>'+s.price+' جنيه</b></label>';
+h+='<label class="'+(s.id===shipId?"sel":"")+'"><span class="r"><input type="radio" name="ship" value="'+s.id+'"'+(s.id===shipId?" checked":"")+'> '+s.label+'</span><b>'+(freeShip()?'<span class="free-tag">مجاني</span> <s>'+s.price+'</s>':s.price+' جنيه')+'</b></label>';
 });
 h+='</div><div class="fields"><h4>بياناتك للتوصيل</h4>'
 +'<input id="fName" type="text" placeholder="الاسم" value="'+esc(fNameVal())+'">'
 +'<input id="fAddr" type="text" placeholder="المحافظة والعنوان" value="'+esc(fAddrVal())+'">'
 +'<input id="fPhone" type="tel" inputmode="numeric" placeholder="رقم موبايلك" value="'+esc(fPhoneVal())+'"></div>';
-var st=subtotal(),sh=ship();
+var st=subtotal(),sh=ship(),fee=shipFee();
+if(freeShip()){
+h+='<div class="pay"><h4>جدية استلام '+fmt(DEPOSIT)+' جنيه — غير مستردة (بتغطي مصاريف الشحن)</h4>'
++'<p>إجمالي منتجاتك فوق '+fmt(FREE_SHIP_MIN)+' جنيه، فالشحن مجاني. حوّل <b>'+fmt(DEPOSIT)+' جنيه</b> جدية استلام على المحفظة دي، وبعدها ارفع سكرين التحويل هنا على الموقع واكتب الرقم اللي حولت منه. الجدية غير مستردة وبتغطي مصاريف الشحن، وبتتخصم من الإجمالي، والباقي <b>'+fmt(subtotal()-DEPOSIT)+' جنيه</b> بتدفعه عند الاستلام:</p>'
++'<div class="wal"><b id="walNum">'+WALLET+'</b><button type="button" id="copyWal">نسخ الرقم</button></div>'
++'<input id="fSender" type="tel" inputmode="numeric" placeholder="الرقم اللي حولت منه" value="'+esc(fSenderVal())+'">'
++(ORDER_API?'<label class="shot">ارفع سكرين التحويل<input id="fShot" type="file" accept="image/*"></label><div id="shotName" class="shotname"></div><input id="fWeb" type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;height:0;width:0">':'')+'<label class="chk"><input type="checkbox" id="fPaid"'+(window._fc?" checked":"")+'> حولت جدية الاستلام'+(ORDER_API?' ورفعت السكرين':' وهبعت سكرين التحويل على واتساب')+'</label></div>';
+}else{
 h+='<div class="pay"><h4>مصاريف الشحن مقدم</h4>'
-+'<p>حوّل <b>'+sh.price+' جنيه</b> مصاريف الشحن ('+sh.label+') على المحفظة دي، وبعدها ارفع سكرين التحويل هنا على الموقع واكتب الرقم اللي حولت منه:</p>'
++'<p>حوّل <b>'+fee+' جنيه</b> مصاريف الشحن ('+sh.label+') على المحفظة دي، وبعدها ارفع سكرين التحويل هنا على الموقع واكتب الرقم اللي حولت منه:</p>'
 +'<div class="wal"><b id="walNum">'+WALLET+'</b><button type="button" id="copyWal">نسخ الرقم</button></div>'
 +'<input id="fSender" type="tel" inputmode="numeric" placeholder="الرقم اللي حولت منه" value="'+esc(fSenderVal())+'">'
 +(ORDER_API?'<label class="shot">ارفع سكرين التحويل<input id="fShot" type="file" accept="image/*"></label><div id="shotName" class="shotname"></div><input id="fWeb" type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;height:0;width:0">':'')+'<label class="chk"><input type="checkbox" id="fPaid"'+(window._fc?" checked":"")+'> حولت مصاريف الشحن'+(ORDER_API?' ورفعت السكرين':' وهبعت سكرين التحويل على واتساب')+'</label></div>';
+}
 h+='<div class="tot">'
 +'<div class="row"><span>المنتجات</span><span>'+fmt(st)+' جنيه</span></div>'
-+'<div class="row"><span>الشحن</span><span>'+fmt(sh.price)+' جنيه</span></div>'
-+'<div class="row grand"><span>الإجمالي</span><b>'+fmt(st+sh.price)+' جنيه</b></div></div>';
++'<div class="row"><span>الشحن</span><span>'+(fee?fmt(fee)+' جنيه':'<span class="free-tag">مجاني</span>')+'</span></div>'
++(freeShip()?'<div class="row"><span>جدية الاستلام (غير مستردة — تدفعها دلوقتي)</span><span>'+fmt(DEPOSIT)+' جنيه</span></div>'
++'<div class="row"><span>المتبقي عند الاستلام</span><span>'+fmt(st-DEPOSIT)+' جنيه</span></div>':'')
++'<div class="row grand"><span>الإجمالي</span><b>'+fmt(st+fee)+' جنيه</b></div></div>';
 body.innerHTML=h;
 bind(body,"data-inc",function(id){setQty(id,cart[id]+1)});
 bind(body,"data-dec",function(id){setQty(id,cart[id]-1)});
@@ -458,7 +486,7 @@ bind(body,"data-rm",function(id){setQty(id,0)});
 var radios=body.querySelectorAll('input[name="ship"]');
 for(var i=0;i<radios.length;i++)radios[i].addEventListener("change",function(){shipId=this.value;keepFields();renderSheet()});
 var _sf=$("fShot");if(_sf)_sf.addEventListener("change",function(){var n=$("shotName");n.textContent=this.files[0]?("✓ "+this.files[0].name):""});
-$("copyWal").addEventListener("click",function(){var b=this;function ok(){b.textContent="اتنسخ ✓";setTimeout(function(){b.textContent="نسخ الرقم"},1500)}
+var _cw=$("copyWal");if(_cw)_cw.addEventListener("click",function(){var b=this;function ok(){b.textContent="اتنسخ ✓";setTimeout(function(){b.textContent="نسخ الرقم"},1500)}
 if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(WALLET).then(ok,function(){})}else{var t=document.createElement("input");t.value=WALLET;document.body.appendChild(t);t.select();try{document.execCommand("copy");ok()}catch(e){}document.body.removeChild(t)}});
 }
 function esc(s){return (s||"").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;")}
@@ -493,28 +521,34 @@ $("err").classList.remove("show");
 var ph=dig(fPhoneVal()),sn=dig(fSenderVal()),okp=/^01[0125][0-9]{8}$/;
 if(!fNameVal().trim()||!fAddrVal().trim()){showErr("اكتب الاسم والعنوان الأول");return}
 if(!okp.test(ph)){showErr("اكتب رقم موبايلك صح (11 رقم)");return}
-if(!okp.test(sn)){showErr("اكتب الرقم اللي حولت منه (11 رقم)");return}
 var fileEl=$("fShot"),file=fileEl&&fileEl.files&&fileEl.files[0];
-if(ORDER_API&&!file){showErr("ارفع سكرين التحويل الأول");return}
-if(!window._fc){showErr("حوّل مصاريف الشحن الأول وأكد إنك حولت");return}
+if(!okp.test(sn)){showErr(freeShip()?"اكتب الرقم اللي حوّلت منه جدية الاستلام (11 رقم)":"اكتب الرقم اللي حولت منه (11 رقم)");return}
+if(ORDER_API&&!file){showErr(freeShip()?"ارفع سكرين تحويل جدية الاستلام الأول":"ارفع سكرين التحويل الأول");return}
+if(!window._fc){showErr(freeShip()?"حوّل جدية الاستلام الأول وأكد إنك حوّلت":"حوّل مصاريف الشحن الأول وأكد إنك حولت");return}
 var lines=["أهلاً، عايز أطلب من MRK:"],items=[];
-for(var k in cart){var p=prod(k);if(p&&!p.soon&&!p.soldout){lines.push("• "+p.name+" ×"+cart[k]+" = "+fmt(p.price*cart[k])+" جنيه");items.push(p.name+" ×"+cart[k]+" = "+p.price*cart[k])}}
+for(var k in cart){var p=prod(k);if(p&&!p.soon&&!isSoldOut(p)){lines.push("• "+p.name+" ×"+cart[k]+" = "+fmt(p.price*cart[k])+" جنيه");items.push(p.name+" ×"+cart[k]+" = "+p.price*cart[k])}}
 var sh=ship();
-lines.push("الشحن: "+sh.label+" = "+sh.price+" جنيه (مدفوع مقدم على محفظة "+WALLET+")");
+if(freeShip()){
+lines.push("الشحن: "+sh.label+" = مجاني (إجمالي الطلب فوق "+fmt(FREE_SHIP_MIN)+" جنيه)");
+lines.push("جدية استلام: "+fmt(DEPOSIT)+" جنيه (مدفوعة مقدماً على محفظة "+WALLET+"، غير مستردة — بتغطي مصاريف الشحن)");
 lines.push("الرقم اللي حولت منه: "+sn);
-lines.push("الإجمالي: "+fmt(subtotal()+sh.price)+" جنيه");
+lines.push("الإجمالي: "+fmt(subtotal())+" جنيه");
+lines.push("المدفوع مقدماً (جدية استلام): "+fmt(DEPOSIT)+" جنيه");
+lines.push("المتبقي عند الاستلام: "+fmt(subtotal()-DEPOSIT)+" جنيه")
+}
+else{lines.push("الشحن: "+sh.label+" = "+sh.price+" جنيه (مدفوع مقدم على محفظة "+WALLET+")");lines.push("الرقم اللي حولت منه: "+sn);lines.push("الإجمالي: "+fmt(subtotal()+shipFee())+" جنيه")}
 lines.push("الاسم: "+fNameVal().trim());
 lines.push("الموبايل: "+ph);
 lines.push("العنوان: "+fAddrVal().trim());
 var btn=$("checkout");
-if(!ORDER_API){lines.push("هبعت سكرين التحويل هنا في الشات.");window.location.href=waLink(lines);return}
+if(!ORDER_API){lines.push(freeShip()?"هبعت سكرين تحويل جدية الاستلام هنا في الشات.":"هبعت سكرين التحويل هنا في الشات.");window.location.href=waLink(lines);return}
 if(btn.disabled)return;
 btn.disabled=true;var oldTxt=btn.textContent;btn.textContent="جاري إرسال الطلب...";
-function fallback(){btn.disabled=false;btn.textContent=oldTxt;lines.push("هبعت سكرين التحويل هنا في الشات.");window.location.href=waLink(lines)}
+function fallback(){btn.disabled=false;btn.textContent=oldTxt;lines.push(freeShip()?"هبعت سكرين تحويل جدية الاستلام هنا في الشات.":"هبعت سكرين التحويل هنا في الشات.");window.location.href=waLink(lines)}
 shotCompress(file,function(data){
 if(!data){fallback();return}
 var wf=$("fWeb");
-var payload={name:fNameVal().trim(),phone:ph,addr:fAddrVal().trim(),sender:sn,items:items.join(" | "),subtotal:subtotal(),fee:sh.price,ship:sh.label,shot:data,website:wf?wf.value:""};
+var payload={name:fNameVal().trim(),phone:ph,addr:fAddrVal().trim(),sender:sn,items:items.join(" | "),subtotal:subtotal(),fee:shipFee(),deposit:freeShip()?DEPOSIT:0,depositNote:freeShip()?"غير مستردة (بتغطي مصاريف الشحن)":"",dueOnDelivery:freeShip()?subtotal()-DEPOSIT:subtotal(),ship:sh.label+(freeShip()?" (شحن مجاني + جدية استلام "+fmt(DEPOSIT)+" جنيه)":""),shot:data,website:wf?wf.value:""};
 var done=false,tm=setTimeout(function(){if(!done){done=true;fallback()}},40000);
 fetch(ORDER_API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)})
 .then(function(r){return r.json()})
