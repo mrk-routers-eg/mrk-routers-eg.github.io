@@ -632,7 +632,7 @@ function fallback(){btn.disabled=false;btn.textContent=oldTxt;lines.push(freeShi
 shotCompress(file,function(data){
 if(!data){fallback();return}
 var wf=$("fWeb");
-var payload={name:fNameVal().trim(),phone:ph,addr:fAddrVal().trim(),sender:sn,gov:shipGov,items:items.join(" | "),subtotal:subtotal(),fee:shipFee(),deposit:freeShip()?DEPOSIT:0,depositNote:freeShip()?"غير مستردة (بتغطي مصاريف الشحن)":"",dueOnDelivery:freeShip()?subtotal()-DEPOSIT:subtotal(),ship:sh.label+(freeShip()?" (شحن مجاني + جدية استلام "+fmt(DEPOSIT)+" جنيه)":""),shot:data,website:wf?wf.value:""};
+var payload={name:fNameVal().trim(),phone:ph,addr:fAddrVal().trim(),sender:sn,items:items.join(" | "),subtotal:subtotal(),fee:shipFee(),deposit:freeShip()?DEPOSIT:0,depositNote:freeShip()?"غير مستردة (بتغطي مصاريف الشحن)":"",dueOnDelivery:freeShip()?subtotal()-DEPOSIT:subtotal(),ship:sh.label+(freeShip()?" (شحن مجاني + جدية استلام "+fmt(DEPOSIT)+" جنيه)":""),shot:data,website:wf?wf.value:""};
 var done=false,tm=setTimeout(function(){if(!done){done=true;fallback()}},40000);
 fetch(ORDER_API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)})
 .then(function(r){return r.json()})
