@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#04141f" id="metaTheme">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MRK">
 <title>MRK لخدمات الراوتر والإنترنت</title>
 <meta name="description" content="راوترات متنقلة وهوائية وأرضية. Viva 4G LTE بسعر 1000 جنيه. اطلب على واتساب 01141755917.">
 <meta property="og:title" content="MRK لخدمات الراوتر والإنترنت">
@@ -170,6 +174,29 @@ ul.feats li::before{content:"✓";color:var(--wa);font-weight:800;flex:none}
 .toast.show{transform:translate(50%,0)}
 .shot{display:block;margin:8px 0;padding:11px;border:1px dashed var(--line,#4a6a7a);border-radius:10px;text-align:center;cursor:pointer;font-weight:700}.shot input{display:none}.shotname{font-size:12px;opacity:.8;margin-bottom:6px;word-break:break-all}
 .okbox{text-align:center;padding:28px 8px}.okic{width:64px;height:64px;border-radius:50%;background:#25d366;color:#04141f;font-size:38px;line-height:64px;margin:0 auto 14px;font-weight:900}.ordno{font-size:30px;font-weight:900;letter-spacing:1px;direction:ltr;color:var(--cyan);background:var(--field);border:2px dashed var(--cyan);border-radius:14px;padding:12px;margin:6px 0 10px;user-select:all}.okbox h3{margin:0 0 10px;font-size:22px}.okbox p{margin:6px 0;line-height:1.7}.okbox .btn{margin-top:16px;width:100%}
+.sbadge{position:absolute;top:10px;right:10px;z-index:2;font-size:12px;font-weight:900;border-radius:999px;padding:4px 11px;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.sbadge.last{background:#ffb020;color:#2a1a00}
+.sbadge.few{background:rgba(53,214,255,.18);color:var(--cyan);border:1px solid rgba(53,214,255,.5)}
+.govsel{margin:6px 0 2px}
+.govsel select{width:100%;background:var(--field);border:1px solid var(--line);border-radius:12px;padding:11px 13px;color:var(--txt);font-family:inherit;font-size:14.5px;outline:none;appearance:none}
+.govsel select:focus{border-color:var(--cyan)}
+.govnote{margin:6px 2px 0;font-size:12.5px;color:var(--dim);line-height:1.6}
+.govnote b{color:var(--cyan)}
+.stepper{display:flex;align-items:flex-start;justify-content:space-between;gap:2px;margin:18px 0 12px;position:relative;padding:0 2px}
+.stepper::before{content:"";position:absolute;top:15px;right:9%;left:9%;height:2px;background:var(--line)}
+.stp{flex:1;text-align:center;position:relative;z-index:1}
+.stp .dot{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;margin:0 auto 6px;font-size:13px;font-weight:900;background:var(--field);border:1px solid var(--line);color:var(--dim)}
+.stp .lbl{font-size:11px;color:var(--dim);line-height:1.35;display:block}
+.stp.done .dot{background:rgba(37,211,102,.18);border-color:var(--wa);color:var(--wa)}
+.stp.done .lbl{color:var(--feat)}
+.stp.cur .dot{background:var(--cyan);border-color:var(--cyan);color:var(--cyan-ink)}
+.stp.cur .lbl{color:var(--cyan);font-weight:800}
+.stage-note{margin:12px 0 6px;padding:10px 12px;border-radius:12px;font-size:13.5px;font-weight:700;background:var(--field);border:1px solid var(--line);text-align:center}
+.stage-note.bad{border-color:#ff7b7b;color:#ff7b7b}
+.installbar{display:flex;align-items:center;gap:10px;justify-content:space-between;background:linear-gradient(135deg,rgba(53,214,255,.13),rgba(37,211,102,.10));border:1px solid rgba(53,214,255,.35);border-radius:14px;padding:10px 13px;margin:12px 0 0}
+.installbar .it b{display:block;font-size:13.5px}
+.installbar .it span{font-size:11.5px;color:var(--dim);line-height:1.5;display:block}
+.installbar button{background:var(--cyan);color:var(--cyan-ink);border:0;border-radius:10px;padding:8px 16px;font-family:inherit;font-weight:900;font-size:13px;cursor:pointer;flex:none}
 </style>
 </head>
 <body>
@@ -185,6 +212,10 @@ ul.feats li::before{content:"✓";color:var(--wa);font-weight:800;flex:none}
 <span class="chip">شحن لكل المحافظات</span>
 <span class="chip">أجهزة مفتوحة الشبكات</span>
 <span class="chip">الطلب على واتساب</span>
+</div>
+<div class="installbar" id="installBar">
+<div class="it"><b>ثبّت MRK على موبايلك</b><span>يفتح زي التطبيق من غير متصفح — أسرع في الطلب</span></div>
+<button type="button" id="installBtn">تثبيت</button>
 </div>
 <p class="condnote">ليه تدفع تمن الجديد؟ رواتر 4G استيراد بحالة كويسة بأسعار تبدأ من 400 جنيه</p>
 
@@ -316,6 +347,13 @@ var SHIPPING=[
 ];
 var FREE_SHIP_MIN=3000;
 var DEPOSIT=100; /* جدية استلام على الأوردرات فوق 3000، بتتخصم من الإجمالي */
+
+/* أسعار شحن لمحافظات معينة. اللي مش مكتوب هنا بياخد الافتراضي فوق (75 / 125).
+   عشان تحدد سعر محافظة: "أسوان":{office:95,door:145}, */
+var GOV_SHIP={
+};
+var GOVS=["القاهرة","الجيزة","القليوبية","الإسكندرية","الدقهلية","الشرقية","الغربية","المنوفية","البحيرة","كفر الشيخ","دمياط","بورسعيد","الإسماعيلية","السويس","شمال سيناء","جنوب سيناء","بني سويف","الفيوم","المنيا","أسيوط","سوهاج","قنا","الأقصر","أسوان","البحر الأحمر","الوادي الجديد","مطروح"];
+var LOW_STOCK_AT=2; /* مخزون أقل من أو يساوي كده = تنبيه */
 var WA_NUMBER="201141755917";
 var WALLET="01015397247";
 var ORDER_API="https://script.google.com/macros/s/AKfycbzc1mk4RL05AVEIY3fGBKUKgufYNfMQThA0VqskexiT1K5rqersJMIyQ8FxLun4ssKubQ/exec";
@@ -356,11 +394,51 @@ function count(){var n=0;for(var k in cart)n+=cart[k];return n}
 function subtotal(){var s=0;for(var k in cart){var p=prod(k);if(p&&!p.soon&&!p.noprice&&!isSoldOut(p))s+=p.price*cart[k]}return s}
 function ship(){for(var i=0;i<SHIPPING.length;i++)if(SHIPPING[i].id===shipId)return SHIPPING[i];return SHIPPING[0]}
 function freeShip(){return subtotal()>=FREE_SHIP_MIN}
-function shipFee(){return freeShip()?0:ship().price}
+function shipFee(){return freeShip()?0:govPrice(shipId)}
 function toFree(){return Math.max(0,FREE_SHIP_MIN-subtotal())}
 function isSoldOut(p){return !!(p&&(p.soldout||p.stock===0))}
 function interestLink(p){return "https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent("أهلاً MRK، عايز أسجّل اهتمامي بموديل "+p.name+" لما يتوفر. ممكن تبعتولي أول ما يجي؟")}
 
+var shipGov="";
+function govPrice(id){
+  var o=GOV_SHIP[shipGov];
+  if(o&&typeof o[id]==="number")return o[id];
+  for(var i=0;i<SHIPPING.length;i++)if(SHIPPING[i].id===id)return SHIPPING[i].price;
+  return SHIPPING[0].price;
+}
+function govOptions(){
+  var h='<option value="">اختار المحافظة (اختياري)</option>';
+  for(var i=0;i<GOVS.length;i++){var g=GOVS[i];h+='<option value="'+g+'"'+(g===shipGov?" selected":"")+'>'+g+'</option>'}
+  return h;
+}
+function stockBadge(p){
+  if(!p||isSoldOut(p)||typeof p.stock!=="number")return "";
+  if(p.stock===1)return '<span class="sbadge last">آخر قطعة</span>';
+  if(p.stock===2)return '<span class="sbadge few">آخر قطعتين</span>';
+  return "";
+}
+var STAGES=["اتسجل","اتحول","اتأكد الدفع","اتشحن","اتسلم"];
+function stageOf(s){
+  s=(s||"").trim();
+  if(!s)return 0;
+  if(/مرتجع/.test(s))return -1;
+  if(/تم الاستلام|تم التسليم|اتسلم/.test(s))return 5;
+  if(/تم الشحن|جاري الشحن|تحت النقل|اتشحن/.test(s))return 4;
+  if(/التغليف|التجهيز/.test(s))return 3;
+  if(/تحت المراجعة|مراجعة/.test(s))return 2;
+  return 0;
+}
+function stepperHTML(status){
+  var n=stageOf(status);
+  if(n===0)return "";
+  if(n<0)return '<div class="stage-note bad">الطلب مرتجع — كلمنا على واتساب لو محتاج تفاصيل</div>';
+  var h='<div class="stepper">';
+  for(var i=0;i<STAGES.length;i++){
+    var k=i+1,cls=k<n?"done":(k===n?"cur":"");
+    h+='<div class="stp '+cls+'"><span class="dot">'+(k<n?"\u2713":k)+'</span><span class="lbl">'+STAGES[i]+'</span></div>';
+  }
+  return h+'</div>';
+}
 function renderTabs(){
 var h="";
 CATS.forEach(function(c){h+='<button class="tab'+(c===activeCat?" on":"")+'" type="button" data-cat="'+c+'">'+c+'</button>'});
@@ -384,7 +462,7 @@ h+='<div class="card soon"><div class="soonph"><span class="lbl">قريبا</spa
 +'<div class="body"><h3>'+p.name+'</h3><p>'+(p.note||"قريبا")+'</p></div></div>';
 return;
 }
-var ph=p.img?'<div class="ph"><img src="'+p.img+'" alt="'+p.name+'" loading="lazy">'+(p.imgs&&p.imgs.length>1?'<div class="thumbs">'+p.imgs.map(function(u,i){return '<button type="button" class="th'+(i?'':' on')+'" data-src="'+u+'"><img src="'+u+'" alt=""></button>'}).join("")+'</div>':'')+'</div>':'<div class="ph nophoto"><span class="lbl">الصورة قريبا</span></div>';
+var ph=p.img?'<div class="ph"><img src="'+p.img+'" alt="'+p.name+'" loading="lazy">'+stockBadge(p)+''+(p.imgs&&p.imgs.length>1?'<div class="thumbs">'+p.imgs.map(function(u,i){return '<button type="button" class="th'+(i?'':' on')+'" data-src="'+u+'"><img src="'+u+'" alt=""></button>'}).join("")+'</div>':'')+'</div>':'<div class="ph nophoto"><span class="lbl">الصورة قريبا</span></div>';
 if(p.noprice){
 var q=(typeof p.stock==="number")?'<p class="stock">المتاح: '+p.stock+' قطعة</p>':(p.soldout?'<p class="stock">نفذت</p>':'');
 h+='<div class="card">'+ph+'<div class="body"><h3>'+p.name+'</h3>'+bdg(p)+q+'<div class="price"><small>قريبا</small></div>'
@@ -450,12 +528,14 @@ h+='<div class="ci"><img src="'+p.img+'" alt="">'
 +'<div class="qty"><button type="button" data-dec="'+k+'">−</button><b>'+cart[k]+'</b><button type="button" data-inc="'+k+'">+</button></div>'
 +'</div>';
 }
-h+='<div class="ship"><h4>طريقة الشحن</h4>';
+h+='<div class="ship"><h4>طريقة الشحن</h4>'
++'<div class="govsel"><select id="fGov" aria-label="المحافظة">'+govOptions()+'</select></div>'
++'<p class="govnote">'+(shipGov&&GOV_SHIP[shipGov]?'مصاريف الشحن لمحافظة <b>'+esc(shipGov)+'</b>: مكتب البريد <b>'+fmt(govPrice("office"))+' جنيه</b> — للباب <b>'+fmt(govPrice("door"))+' جنيه</b>':'اختار محافظتك عشان نحدد مصاريف الشحن. المحافظات اللي مش ليها سعر خاص بتتحسب على <b>'+fmt(govPrice("office"))+'</b> مكتب بريد / <b>'+fmt(govPrice("door"))+'</b> للباب')+'</p>';
 h+=freeShip()
 ?'<div class="fship win">الشحن <b>مجاني</b> — إجمالي منتجاتك '+fmt(subtotal())+' جنيه (فوق '+fmt(FREE_SHIP_MIN)+' جنيه)، وجدية استلام <b>'+fmt(DEPOSIT)+' جنيه — غير مستردة (بتغطي مصاريف الشحن)</b> وبتتخصم من الإجمالي.</div>'
 :'<div class="fship">فاضل <b>'+fmt(toFree())+' جنيه</b> وتحصل على شحن مجاني (لما إجمالي منتجاتك يوصل '+fmt(FREE_SHIP_MIN)+' جنيه).</div>';
 SHIPPING.forEach(function(s){
-h+='<label class="'+(s.id===shipId?"sel":"")+'"><span class="r"><input type="radio" name="ship" value="'+s.id+'"'+(s.id===shipId?" checked":"")+'> '+s.label+'</span><b>'+(freeShip()?'<span class="free-tag">مجاني</span> <s>'+s.price+'</s>':s.price+' جنيه')+'</b></label>';
+h+='<label class="'+(s.id===shipId?"sel":"")+'"><span class="r"><input type="radio" name="ship" value="'+s.id+'"'+(s.id===shipId?" checked":"")+'> '+s.label+'</span><b>'+(freeShip()?'<span class="free-tag">مجاني</span> <s>'+govPrice(s.id)+'</s>':govPrice(s.id)+' جنيه')+'</b></label>';
 });
 h+='</div><div class="fields"><h4>بياناتك للتوصيل</h4>'
 +'<input id="fName" type="text" placeholder="الاسم" value="'+esc(fNameVal())+'">'
@@ -477,7 +557,7 @@ h+='<div class="pay"><h4>مصاريف الشحن مقدم</h4>'
 }
 h+='<div class="tot">'
 +'<div class="row"><span>المنتجات</span><span>'+fmt(st)+' جنيه</span></div>'
-+'<div class="row"><span>الشحن</span><span>'+(fee?fmt(fee)+' جنيه':'<span class="free-tag">مجاني</span>')+'</span></div>'
++'<div class="row"><span>الشحن'+(shipGov?' ('+esc(shipGov)+')':'')+'</span><span>'+(fee?fmt(fee)+' جنيه':'<span class="free-tag">مجاني</span>')+'</span></div>'
 +(freeShip()?'<div class="row"><span>جدية الاستلام (غير مستردة — تدفعها دلوقتي)</span><span>'+fmt(DEPOSIT)+' جنيه</span></div>'
 +'<div class="row"><span>المتبقي عند الاستلام</span><span>'+fmt(st-DEPOSIT)+' جنيه</span></div>':'')
 +'<div class="row grand"><span>الإجمالي</span><b>'+fmt(st+fee)+' جنيه</b></div></div>';
@@ -487,6 +567,7 @@ bind(body,"data-dec",function(id){setQty(id,cart[id]-1)});
 bind(body,"data-rm",function(id){setQty(id,0)});
 var radios=body.querySelectorAll('input[name="ship"]');
 for(var i=0;i<radios.length;i++)radios[i].addEventListener("change",function(){shipId=this.value;keepFields();renderSheet()});
+var _gs=$("fGov");if(_gs)_gs.addEventListener("change",function(){keepFields();shipGov=this.value;renderSheet()});
 var _sf=$("fShot");if(_sf)_sf.addEventListener("change",function(){var n=$("shotName");n.textContent=this.files[0]?("✓ "+this.files[0].name):""});
 var _cw=$("copyWal");if(_cw)_cw.addEventListener("click",function(){var b=this;function ok(){b.textContent="اتنسخ ✓";setTimeout(function(){b.textContent="نسخ الرقم"},1500)}
 if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(WALLET).then(ok,function(){})}else{var t=document.createElement("input");t.value=WALLET;document.body.appendChild(t);t.select();try{document.execCommand("copy");ok()}catch(e){}document.body.removeChild(t)}});
@@ -496,7 +577,7 @@ function fNameVal(){var e=$("fName");return e?e.value:(window._fn||"")}
 function fAddrVal(){var e=$("fAddr");return e?e.value:(window._fa||"")}
 function fPhoneVal(){var e=$("fPhone");return e?e.value:(window._fp||"")}
 function fSenderVal(){var e=$("fSender");return e?e.value:(window._fs||"")}
-function keepFields(){window._fn=fNameVal();window._fa=fAddrVal();window._fp=fPhoneVal();window._fs=fSenderVal();var c=$("fPaid");if(c)window._fc=c.checked}
+function keepFields(){window._sg=shipGov;window._fn=fNameVal();window._fa=fAddrVal();window._fp=fPhoneVal();window._fs=fSenderVal();var c=$("fPaid");if(c)window._fc=c.checked}
 function dig(s){return (s||"").replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d)}).replace(/[^0-9]/g,"")}
 function showErr(t){var e=$("err");e.textContent=t;e.classList.add("show")}
 function bind(root,attr,fn){
@@ -538,7 +619,8 @@ lines.push("الإجمالي: "+fmt(subtotal())+" جنيه");
 lines.push("المدفوع مقدماً (جدية استلام): "+fmt(DEPOSIT)+" جنيه");
 lines.push("المتبقي عند الاستلام: "+fmt(subtotal()-DEPOSIT)+" جنيه")
 }
-else{lines.push("الشحن: "+sh.label+" = "+sh.price+" جنيه (مدفوع مقدم على محفظة "+WALLET+")");lines.push("الرقم اللي حولت منه: "+sn);lines.push("الإجمالي: "+fmt(subtotal()+shipFee())+" جنيه")}
+else{lines.push("الشحن: "+sh.label+" = "+govPrice(shipId)+" جنيه (مدفوع مقدم على محفظة "+WALLET+")");lines.push("الرقم اللي حولت منه: "+sn);lines.push("الإجمالي: "+fmt(subtotal()+shipFee())+" جنيه")}
+if(shipGov)lines.push("المحافظة: "+shipGov);
 lines.push("الاسم: "+fNameVal().trim());
 lines.push("الموبايل: "+ph);
 lines.push("العنوان: "+fAddrVal().trim());
@@ -550,7 +632,7 @@ function fallback(){btn.disabled=false;btn.textContent=oldTxt;lines.push(freeShi
 shotCompress(file,function(data){
 if(!data){fallback();return}
 var wf=$("fWeb");
-var payload={name:fNameVal().trim(),phone:ph,addr:fAddrVal().trim(),sender:sn,items:items.join(" | "),subtotal:subtotal(),fee:shipFee(),deposit:freeShip()?DEPOSIT:0,depositNote:freeShip()?"غير مستردة (بتغطي مصاريف الشحن)":"",dueOnDelivery:freeShip()?subtotal()-DEPOSIT:subtotal(),ship:sh.label+(freeShip()?" (شحن مجاني + جدية استلام "+fmt(DEPOSIT)+" جنيه)":""),shot:data,website:wf?wf.value:""};
+var payload={name:fNameVal().trim(),phone:ph,addr:fAddrVal().trim(),sender:sn,gov:shipGov,items:items.join(" | "),subtotal:subtotal(),fee:shipFee(),deposit:freeShip()?DEPOSIT:0,depositNote:freeShip()?"غير مستردة (بتغطي مصاريف الشحن)":"",dueOnDelivery:freeShip()?subtotal()-DEPOSIT:subtotal(),ship:sh.label+(freeShip()?" (شحن مجاني + جدية استلام "+fmt(DEPOSIT)+" جنيه)":""),shot:data,website:wf?wf.value:""};
 var done=false,tm=setTimeout(function(){if(!done){done=true;fallback()}},40000);
 fetch(ORDER_API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)})
 .then(function(r){return r.json()})
@@ -583,7 +665,7 @@ fetch(ORDER_API+"?action=status&id="+encodeURIComponent(id)+"&phone="+encodeURIC
 .then(function(r){return r.json()})
 .then(function(j){btn.disabled=false;
 if(j&&j.ok&&j.found){
-var h='رقم الطلب: <b style="direction:ltr;unicode-bidi:embed">'+esc(id)+'</b><br>حالة طلبك:<br><span class="st">'+esc(j.status)+'</span>';
+var h='رقم الطلب: <b style="direction:ltr;unicode-bidi:embed">'+esc(id)+'</b>'+stepperHTML(j.status)+'<br>حالة طلبك:<br><span class="st">'+esc(j.status)+'</span>';
 if(j.post){h+='<br>شحنتك مع البريد المصري، تقدر تتابعها من <a href="https://egyptpost.gov.eg/ar-eg/home/eservices/track-and-trace/" target="_blank" rel="noopener">موقع البريد - تتبع الشحنات</a> بكود التتبع اللي وصلك مننا.'}
 $("trRes").innerHTML=h}
 else if(j&&j.error==="rate"){trLockUntil=Date.now()+600000;$("trRes").innerHTML='<span class="err2">محاولات كتير، جرب تاني بعد شوية.</span>'}
@@ -596,6 +678,15 @@ $("trBackdrop").addEventListener("click",trClose);
 $("trGo").addEventListener("click",trSearch);
 
 renderTabs();renderProducts();renderBar();renderSheet();
+var _di=null;
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();_di=e});
+(function(){var b=document.getElementById("installBtn");if(!b)return;
+b.addEventListener("click",function(){
+if(_di){_di.prompt();_di=null;return}
+var t=document.getElementById("toast");t.textContent="من قائمة المتصفح: «إضافة إلى الشاشة الرئيسية»";t.classList.add("show");
+clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("show");t.textContent="اتضاف للسلة ✓"},2800);
+});})();
+if("serviceWorker" in navigator){try{navigator.serviceWorker.register("/sw.js")}catch(e){}}
 
 /* demo states for screenshots only: ?demo=cart&theme=light */
 var q=location.search;

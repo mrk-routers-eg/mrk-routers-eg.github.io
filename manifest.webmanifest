@@ -1,0 +1,26 @@
+{
+ "name": "MRK لخدمات الراوتر والإنترنت",
+ "short_name": "MRK",
+ "start_url": "/",
+ "scope": "/",
+ "display": "standalone",
+ "background_color": "#04141f",
+ "theme_color": "#04141f",
+ "dir": "rtl",
+ "lang": "ar",
+ "description": "متجر MRK — راوترات 4G استيراد بحالة ممتازة",
+ "icons": [
+  {
+   "src": "/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
