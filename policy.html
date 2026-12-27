@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#04141f" id="metaTheme">
+<meta name="robots" content="noindex, nofollow">
+<title>السياسات — MRK</title>
+<meta name="description" content="سياسات الشحن والضمان والأسئلة الشائعة لمتجر MRK.">
+<link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="styles.css?v=2">
+</head>
+<body data-page="policy">
+<header class="topbar">
+  <div class="in">
+    <a class="brand" href="index.html">
+      <img src="logo.png" alt="MRK"><span>MRK<small>راوترات وإنترنت</small></span>
+    </a>
+    <nav class="topnav" aria-label="التنقل">
+      <a data-nav="home" href="index.html">المنتجات</a>
+      <a data-nav="policy-shipping" href="policy.html#shipping">الشحن</a>
+      <a data-nav="policy-warranty" href="policy.html#warranty">الضمان</a>
+      <a data-nav="policy-faq" href="policy.html#faq">أسئلة شائعة</a>
+      <a data-nav="track" href="track.html">تتبع طلبك</a>
+    </nav>
+    <div class="tb-actions">
+      <a class="iconbtn" data-cart-link href="checkout.html" aria-label="السلة">
+        <svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.4 11.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.6L21 7H6"/></svg>
+        <span class="cnt" data-count></span>
+      </a>
+      <button class="iconbtn" data-theme-btn type="button" aria-label="تغيير المظهر"></button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap2">
+  <h1 style="font-size:21px;margin:18px 0 2px">السياسات</h1>
+  <nav class="tabs2" aria-label="أقسام السياسات">
+    <a data-tab="shipping" href="#shipping">الشحن والتوصيل</a>
+    <a data-tab="warranty" href="#warranty">الضمان والاستبدال</a>
+    <a data-tab="faq" href="#faq">الأسئلة الشائعة</a>
+  </nav>
+
+  <section data-sec="shipping" class="panel">
+    <h2>الشحن والتوصيل</h2>
+    <table class="ships">
+      <thead><tr><th>المحافظة</th><th>لمكتب البريد</th><th>لحد الباب</th></tr></thead>
+      <tbody id="shipTbl"></tbody>
+    </table>
+    <ul>
+      <li>مصاريف الشحن بتتدفع مقدم على <b>فودافون كاش</b> قبل الشحن.</li>
+      <li>أوردر 3000 جنيه أو أكتر: الشحن مجاني + جدية استلام <b id="depAmt">100</b> جنيه غير مستردة (بتغطي مصاريف الشحن) وبتتخصم من الإجمالي.</li>
+      <li>الشحن في خلال يومين لأربع أيام عمل، ماعدا الجمعة والسبت إجازة.</li>
+      <li>مواعيد الشحن من الأحد للخميس من 10 ص لـ 2 م، والحجز متاح 24 ساعة.</li>
+      <li>سعر الجهاز بيتدفع عند الاستلام.</li>
+    </ul>
+    <p style="color:var(--dim);font-size:13px">الشحن بيتم عن طريق البريد المصري، وبيوصلك كود تتبع تقدر تتابع بيه الشحنة.</p>
+  </section>
+
+  <section data-sec="warranty" class="panel hide">
+    <h2>الضمان والاستبدال</h2>
+    <div class="warranty" style="margin:0 0 12px"><b>الضمان:</b> «<span id="warTxt">ضمان استبدال خلال أسبوع من تاريخ الاستلام</span>»<br><span id="warNote">شحن المرتجع على العميل</span></div>
+    <ul>
+      <li>الضمان على الأجهزة الاستيراد، ومدة الضمان أسبوع من تاريخ الاستلام.</li>
+      <li>لو الجهاز فيه مشكلة في المدة دي، بنستبدله.</li>
+      <li>شحن المرتجع على العميل.</li>
+    </ul>
+    <p style="color:var(--dim);font-size:13px">لو محتاج تفاصيل عن جهاز معين قبل الشراء، كلمنا على واتساب.</p>
+  </section>
+
+  <section data-sec="faq" class="panel hide faq">
+    <h2>الأسئلة الشائعة</h2>
+    <details><summary>إزاي أطلب من الموقع؟</summary><p>اختار الجهاز وأضفه للسلة، بعدها افتح السلة وامشي في الخطوات: بياناتك، طريقة الشحن، وتحويل مصاريف الشحن مع رفع سكرين التحويل، وفي الآخر هيظهرلك رقم طلبك.</p></details>
+    <details><summary>الشحن بكام وبيوصل امتى؟</summary><p>القاهرة والجيزة: 75 جنيه لمكتب البريد أو 100 جنيه لحد الباب. باقي المحافظات: 100 جنيه لمكتب البريد أو 125 جنيه لحد الباب. التوصيل في خلال يومين لأربع أيام عمل، ماعدا الجمعة والسبت.</p></details>
+    <details><summary>بدفع إزاي؟</summary><p>مصاريف الشحن بتتدفع مقدم على فودافون كاش، وسعر الجهاز بتدفعه عند الاستلام.</p></details>
+    <details><summary>الأجهزة جديدة ولا مستعملة؟</summary><p>كل الأجهزة المعروضة استيراد (مستعملة) بحالة ممتازة، ومكتوب على كل كارت حالته. لو جبنا أجهزة جديدة هنكتب عليها «جديد».</p></details>
+    <details><summary>الضمان إيه؟</summary><p>ضمان استبدال خلال أسبوع من تاريخ الاستلام، وشحن المرتجع على العميل.</p></details>
+    <details><summary>أوردر فوق 3000 جنيه؟</summary><p>الشحن مجاني، وبتدفع جدية استلام 100 جنيه غير مستردة بتتخصم من إجمالي الطلب، والباقي بتدفعه عند الاستلام.</p></details>
+    <details><summary>الأجهزة مفتوحة الشبكات؟</summary><p>أغلب الأجهزة مفتوحة لجميع الشركات، والمقفول مكتوب عليه في المواصفات (مثلاً شغال على فودافون فقط).</p></details>
+    <details><summary>أقدر أتابع طلبي؟</summary><p>أيوه، من صفحة «تتبع طلبك» برقم الطلب ورقم الموبايل اللي اتطلب بيه.</p></details>
+  </section>
+</main>
+
+<footer class="foot2">
+  <div class="cols">
+    <div><h4>MRK</h4><p style="font-size:13px;color:var(--dim);line-height:1.8;margin:0">راوترات 4G استيراد بحالة ممتازة، مفتوحة لجميع الشبكات.</p></div>
+    <div><h4>المتجر</h4>
+      <a href="index.html">كل المنتجات</a>
+      <a href="checkout.html">السلة والدفع</a>
+      <a href="track.html">تتبع طلبك</a>
+    </div>
+    <div><h4>السياسات</h4>
+      <a href="policy.html#shipping">الشحن</a>
+      <a href="policy.html#warranty">الضمان والاستبدال</a>
+      <a href="policy.html#faq">الأسئلة الشائعة</a>
+    </div>
+    <div><h4>تواصل</h4>
+      <a href="https://wa.me/201141755917" rel="noopener">واتساب 01141755917</a>
+    </div>
+  </div>
+  <p class="cr">MRK لخدمات الراوتر والإنترنت © <span data-year></span></p>
+</footer>
+
+<script src="data.js?v=2"></script>
+<script src="app.js?v=2"></script>
+</body>
+</html>
