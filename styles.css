@@ -329,3 +329,25 @@ ul.feats li::before{content:"✓";color:var(--wa);font-weight:800;flex:none}
   .stp2 i{width:17px;height:17px;font-size:10px;flex:0 0 17px}
   .ckhead p{font-size:12px}
 }
+
+
+/* ===== خانة «معاينة المنتج» (كاتلوج واتساب) ===== */
+.catbox{background:linear-gradient(135deg,rgba(37,211,102,.10),rgba(53,214,255,.05));border:1px solid rgba(37,211,102,.45);border-radius:16px;padding:14px;margin:14px 0 6px}
+.cbhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.cbhead h2{font-size:17px;margin:0}
+.cbtag{font-size:11.5px;font-weight:800;color:#25d366;background:rgba(37,211,102,.12);border:1px solid rgba(37,211,102,.4);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.cbnote{font-size:13px;color:var(--dim);line-height:1.7;margin:0 0 10px}
+.cbrow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.cbrow:empty{display:none}
+.cpitem{display:block;background:var(--field);border:1px solid var(--line);border-radius:12px;padding:8px;text-decoration:none;color:inherit}
+.cpitem img{width:100%;height:86px;object-fit:contain;display:block;margin-bottom:8px}
+.cpitem b{display:block;font-size:12.5px;line-height:1.4;font-weight:700}
+.cpitem span{display:block;font-size:12px;color:var(--cyan);font-weight:800;margin-top:2px}
+.cbbtn{margin-top:12px}
+@media(max-width:600px){.cbrow{grid-template-columns:repeat(2,1fr)}.cpitem img{height:92px}}
+
+/* ===== زرار تتبع البريد المصري ===== */
+.epbox{background:rgba(53,214,255,.06);border:1px solid rgba(53,214,255,.3);border-radius:14px;padding:12px;margin-top:14px}
+.ephead{font-weight:800;font-size:14px;margin-bottom:4px}
+.epbox p{font-size:12.5px;color:var(--dim);margin:0;line-height:1.75}
+.epbtn{margin-top:10px}

@@ -2,6 +2,8 @@ var BASE="/";
 /* ================= MRK store v2 — منطق مشترك ================= */
 var ORDER_API="https://script.google.com/macros/s/AKfycbzc1mk4RL05AVEIY3fGBKUKgufYNfMQThA0VqskexiT1K5rqersJMIyQ8FxLun4ssKubQ/exec";              /* معاينة: مفيش أوردرات حقيقية بتتبعت */
 var WA_NUMBER="201141755917";   /* رقم الواتساب */
+var CATALOG_URL="https://wa.me/c/201141755917"; /* كاتلوج المنتجات على واتساب */
+var EP_TRACK="https://egyptpost.gov.eg/ar-eg/home/eservices/track-and-trace/"; /* تتبع شحنات البريد المصري */
 var $=function(id){return document.getElementById(id)};
 var qs=function(s,r){return (r||document).querySelector(s)};
 var qsa=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
@@ -148,7 +150,17 @@ function renderHome(){
   var a=$("availSw");if(a){a.checked=HOME.avail;a.classList.toggle("on",HOME.avail)}
   var p=$("priceSel");if(p)p.value=HOME.price;
 }
+/* ---------- خانة «معاينة المنتج»: كاتلوج الواتساب ---------- */
+function renderCatalogBox(){
+  var box=$("cbPreview");if(!box)return;
+  var list=PRODUCTS.filter(function(p){return !p.hide&&!p.soon&&!isSoldOut(p)&&p.img});
+  if(list.length<4)list=list.concat(PRODUCTS.filter(function(p){return !p.hide&&!p.soon&&p.img&&list.indexOf(p)<0}));
+  box.innerHTML=list.slice(0,4).map(function(p){
+    return '<a class="cpitem" href="'+CATALOG_URL+'" target="_blank" rel="noopener"><img src="'+p.img+'" alt="'+esc(p.name)+'" loading="lazy"><b>'+esc(p.title||p.name)+'</b><span>'+fmt(p.price)+' جنيه</span></a>';
+  }).join("");
+}
 function initHome(){
+  renderCatalogBox();
   var cats=$("cats");
   if(cats){
     cats.innerHTML=["الكل"].concat(CATS.filter(function(c){return c!=="الكل"})).map(function(c){
@@ -437,7 +449,10 @@ function initTrack(){
     .then(function(j){
       if(j&&j.ok&&j.found){
         var h='رقم الطلب: <b style="direction:ltr;unicode-bidi:embed">'+esc(id)+'</b>'+stepperHTML(j.status)+'<br>حالة طلبك:<br><span class="st">'+esc(j.status)+'</span>';
-        if(j.post)h+='<br>شحنتك مع البريد المصري، تقدر تتابعها من <a href="https://egyptpost.gov.eg/ar-eg/home/eservices/track-and-trace/" target="_blank" rel="noopener">موقع البريد - تتبع الشحنات</a> بكود التتبع اللي وصلك مننا.';
+        var bc=(typeof j.post==="string")?j.post.trim():"";
+        if(j.post||stageOf(j.status)>=4)h+='<div class="epbox"><div class="ephead">شحنتك مع البريد المصري</div>'
+          +(bc?'<p>كود التتبع: <b dir="ltr" style="unicode-bidi:embed">'+esc(bc)+'</b></p>':'<p>استخدم كود التتبع اللي وصلك مننا.</p>')
+          +'<p>ودوس على زرار «تتبع شحنتك على موقع البريد» اللي تحت عشان تتابعها.</p></div>';
         res.innerHTML=h;
       }else if(j&&j.error==="rate"){res.innerHTML='<span class="err2">محاولات كتير، جرب تاني بعد شوية.</span>'}
       else res.innerHTML='<span class="err2">مش لاقين طلب بالبيانات دي.<br>اتأكد من رقم الطلب ورقم الموبايل، أو كلمنا على واتساب.</span>';
